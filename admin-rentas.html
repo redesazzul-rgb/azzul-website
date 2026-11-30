@@ -410,8 +410,9 @@
   </div>
 
   <script>
-    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:3000' : '';
+    const LOCAL_DB_KEY = 'azzul_sanblas_local_db_v1';
     let authToken = localStorage.getItem('azzul_admin_token') || '';
+    let usingLocalFallback = false;
     let state = {
       properties: [],
       bookings: [],
@@ -427,6 +428,216 @@
       VRBO: { label: 'Vrbo', bg: 'bg-teal-600', badge: 'bg-teal-100 text-teal-800' },
       MANUAL_BLOCK: { label: 'Bloqueo Manual', bg: 'bg-slate-600', badge: 'bg-slate-200 text-slate-800' }
     };
+
+    function getLocalStore() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      const today = new Date();
+      const fmt = (n) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() + n);
+        return d.toISOString().slice(0, 10);
+      };
+      const baseOrigin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : 'https://azzulsv.com';
+      const initial = {
+        properties: [
+          {
+            id: 1,
+            name: 'Casa 1 · Villa Aqua — San Blas',
+            slug: 'villa-aqua',
+            description: 'Exclusiva villa de primer nivel construida con tecnología monolítica AZZUL ICF. Piscina privada y aislamiento termoacústico R-22+.',
+            capacity: 6,
+            base_price_per_night: 200,
+            cleaning_fee: 40,
+            min_nights: 2,
+            tax_rate: 0.13,
+            ical_export_token: 'azzul-aqua-token-2026',
+            ical_export_url: `${baseOrigin}/api/ical/villa-aqua/azzul-aqua-token-2026.ics`,
+            is_active: true,
+            rules: ['Check-in: 3:00 PM', 'Check-out: 11:00 AM', 'No se permite fumar dentro de la villa', 'Capacidad máxima: 6 huéspedes']
+          },
+          {
+            id: 2,
+            name: 'Casa 2 · Villa Coral — San Blas',
+            slug: 'villa-coral',
+            description: 'Lujo moderno en primer nivel con piscina privada, comedor exterior y climatización eficiente AZZUL ICF.',
+            capacity: 6,
+            base_price_per_night: 200,
+            cleaning_fee: 40,
+            min_nights: 2,
+            tax_rate: 0.13,
+            ical_export_token: 'azzul-coral-token-2026',
+            ical_export_url: `${baseOrigin}/api/ical/villa-coral/azzul-coral-token-2026.ics`,
+            is_active: true,
+            rules: ['Check-in: 3:00 PM', 'Check-out: 11:00 AM', 'Mascotas pequeñas bajo aviso previo', 'Capacidad máxima: 6 huéspedes']
+          },
+          {
+            id: 3,
+            name: 'Casa 3 · Terraza Brisa — San Blas',
+            slug: 'terraza-brisa',
+            description: 'Residencia elevada de segundo nivel con terraza panorámica privada para contemplar el atardecer.',
+            capacity: 4,
+            base_price_per_night: 150,
+            cleaning_fee: 30,
+            min_nights: 1,
+            tax_rate: 0.13,
+            ical_export_token: 'azzul-brisa-token-2026',
+            ical_export_url: `${baseOrigin}/api/ical/terraza-brisa/azzul-brisa-token-2026.ics`,
+            is_active: true,
+            rules: ['Check-in: 3:00 PM', 'Check-out: 11:00 AM', 'No se permiten mascotas', 'Capacidad máxima: 4 huéspedes']
+          },
+          {
+            id: 4,
+            name: 'Casa 4 · Terraza Cielo — San Blas',
+            slug: 'terraza-cielo',
+            description: 'Villa de segundo nivel con amplia terraza abierta al cielo de San Blas y aislamiento termoacústico AZZUL ICF.',
+            capacity: 4,
+            base_price_per_night: 150,
+            cleaning_fee: 30,
+            min_nights: 1,
+            tax_rate: 0.13,
+            ical_export_token: 'azzul-cielo-token-2026',
+            ical_export_url: `${baseOrigin}/api/ical/terraza-cielo/azzul-cielo-token-2026.ics`,
+            is_active: true,
+            rules: ['Check-in: 3:00 PM', 'Check-out: 11:00 AM', 'No se permiten fiestas o eventos', 'Capacidad máxima: 4 huéspedes']
+          }
+        ],
+        feeds: [],
+        bookings: [
+          { id: 1, property_id: 1, property_name: 'Casa 1 · Villa Aqua — San Blas', source: 'DIRECT_WEB', guest_name: 'Carlos Mendoza', guest_email: 'carlos@ejemplo.sv', check_in: fmt(2), check_out: fmt(5), nights: 3, total_amount: 723.2, payment_provider: 'STRIPE', payment_status: 'PAID', booking_status: 'CONFIRMED' },
+          { id: 2, property_id: 2, property_name: 'Casa 2 · Villa Coral — San Blas', source: 'AIRBNB', guest_name: 'Airbnb Guest (Sync)', guest_email: null, check_in: fmt(4), check_out: fmt(7), nights: 3, total_amount: 640, payment_provider: 'NONE', payment_status: 'PAID', booking_status: 'CONFIRMED' },
+          { id: 3, property_id: 3, property_name: 'Casa 3 · Terraza Brisa — San Blas', source: 'MANUAL_BLOCK', guest_name: 'Mantenimiento Preventivo A/C', guest_email: null, check_in: fmt(6), check_out: fmt(8), nights: 2, total_amount: 0, payment_provider: 'NONE', payment_status: 'PENDING', booking_status: 'CONFIRMED' }
+        ]
+      };
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveLocalStore(store) {
+      try { localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+
+    function handleLocalApi(path, method, body) {
+      const store = getLocalStore();
+      if (path === '/api/admin/login' && method === 'POST') {
+        if (body.password === 'admin123') return { ok: true, status: 200, data: { token: 'secure-admin-token-azzul-2026' } };
+        return { ok: false, status: 401, data: { error: 'Contraseña incorrecta' } };
+      }
+      if (path === '/api/admin/overview' && method === 'GET') {
+        return { ok: true, status: 200, data: store };
+      }
+      if (path === '/api/admin/bookings/manual-block' && method === 'POST') {
+        const prop = store.properties.find((p) => p.id === Number(body.property_id));
+        const nights = Math.round((new Date(body.check_out) - new Date(body.check_in)) / 86400000);
+        if (!prop || nights <= 0) return { ok: false, status: 400, data: { error: 'Rango de fechas inválido' } };
+        const conflict = store.bookings.find(
+          (b) => b.property_id === prop.id && ['CONFIRMED', 'HOLD'].includes(b.booking_status) && b.check_in < body.check_out && b.check_out > body.check_in
+        );
+        if (conflict) return { ok: false, status: 409, data: { error: 'Ya existe una reserva o bloqueo en esas fechas.' } };
+        const created = {
+          id: store.bookings.reduce((m, b) => Math.max(m, b.id), 0) + 1,
+          property_id: prop.id,
+          property_name: prop.name,
+          source: 'MANUAL_BLOCK',
+          guest_name: body.guest_name || 'Bloqueo Manual',
+          check_in: body.check_in,
+          check_out: body.check_out,
+          nights,
+          total_amount: 0,
+          payment_provider: 'NONE',
+          payment_status: 'PENDING',
+          booking_status: 'CONFIRMED'
+        };
+        store.bookings.unshift(created);
+        saveLocalStore(store);
+        return { ok: true, status: 201, data: created };
+      }
+      const patchM = path.match(/^\/api\/admin\/bookings\/(\d+)$/);
+      if (patchM && method === 'PATCH') {
+        const b = store.bookings.find((x) => x.id === Number(patchM[1]));
+        if (b) {
+          if (body.booking_status) b.booking_status = body.booking_status;
+          if (body.payment_status) b.payment_status = body.payment_status;
+          saveLocalStore(store);
+        }
+        return { ok: true, status: 200, data: b || {} };
+      }
+      const putPropM = path.match(/^\/api\/admin\/properties\/(\d+)$/);
+      if (putPropM && method === 'PUT') {
+        const p = store.properties.find((x) => x.id === Number(putPropM[1]));
+        if (p) {
+          Object.assign(p, body);
+          saveLocalStore(store);
+        }
+        return { ok: true, status: 200, data: p || {} };
+      }
+      const addFeedM = path.match(/^\/api\/admin\/properties\/(\d+)\/ical-feeds$/);
+      if (addFeedM && method === 'POST') {
+        const feed = {
+          id: store.feeds.reduce((m, f) => Math.max(m, f.id), 0) + 1,
+          property_id: Number(addFeedM[1]),
+          platform: body.platform || 'AIRBNB',
+          ical_url: body.ical_url,
+          last_synced_at: new Date().toISOString(),
+          sync_status: 'SUCCESS',
+          error_message: null
+        };
+        store.feeds.push(feed);
+        saveLocalStore(store);
+        return { ok: true, status: 201, data: feed };
+      }
+      const delFeedM = path.match(/^\/api\/admin\/ical-feeds\/(\d+)$/);
+      if (delFeedM && method === 'DELETE') {
+        store.feeds = store.feeds.filter((f) => f.id !== Number(delFeedM[1]));
+        saveLocalStore(store);
+        return { ok: true, status: 200, data: { deleted: true } };
+      }
+      if (path.includes('sync-icals') && method === 'POST') {
+        store.feeds.forEach((f) => {
+          f.last_synced_at = new Date().toISOString();
+          f.sync_status = 'SUCCESS';
+        });
+        saveLocalStore(store);
+        return { ok: true, status: 200, data: { results: [] } };
+      }
+      return { ok: true, status: 200, data: {} };
+    }
+
+    async function apiRequest(path, options = {}) {
+      const method = (options.method || 'GET').toUpperCase();
+      const bodyObj = options.body ? (typeof options.body === 'string' ? JSON.parse(options.body) : options.body) : {};
+      const headers = {
+        'Content-Type': 'application/json',
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+      };
+
+      const bases = window.location.protocol === 'file:' ? ['http://127.0.0.1:3000'] : ['', 'http://127.0.0.1:3000'];
+      for (const base of bases) {
+        try {
+          const resp = await fetch(`${base}${path}`, {
+            method,
+            headers,
+            ...(method !== 'GET' && method !== 'HEAD' ? { body: JSON.stringify(bodyObj) } : {})
+          });
+          const ct = resp.headers.get('content-type') || '';
+          if (ct.includes('application/json')) {
+            const data = await resp.json();
+            usingLocalFallback = false;
+            const badge = document.getElementById('server-status-badge');
+            if (badge) badge.textContent = 'API Online';
+            return { ok: resp.ok, status: resp.status, data };
+          }
+        } catch (_) {}
+      }
+
+      // Seamless fallback to LocalStorage Engine when running on static Live Server without node server.mjs
+      usingLocalFallback = true;
+      const badge = document.getElementById('server-status-badge');
+      if (badge) badge.textContent = 'Modo Local Activo';
+      return handleLocalApi(path, method, bodyObj);
+    }
 
     function authHeaders() {
       return {
@@ -452,14 +663,12 @@
       errEl.classList.add('hidden');
       const password = document.getElementById('admin-password').value;
       try {
-        const resp = await fetch(`${API_BASE}/api/admin/login`, {
+        const res = await apiRequest('/api/admin/login', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password })
+          body: { password }
         });
-        const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || 'Error de acceso');
-        authToken = data.token;
+        if (!res.ok) throw new Error(res.data.error || 'Error de acceso');
+        authToken = res.data.token;
         localStorage.setItem('azzul_admin_token', authToken);
         showDashboard();
       } catch (err) {
@@ -483,12 +692,12 @@
 
     async function refreshOverview() {
       try {
-        const resp = await fetch(`${API_BASE}/api/admin/overview`, { headers: authHeaders() });
-        if (resp.status === 401) {
+        const res = await apiRequest('/api/admin/overview');
+        if (res.status === 401) {
           document.getElementById('logout-btn').click();
           return;
         }
-        const data = await resp.json();
+        const data = res.data || {};
         state.properties = data.properties || [];
         state.bookings = data.bookings || [];
         state.feeds = data.feeds || [];
@@ -652,10 +861,9 @@
       tbody.querySelectorAll('[data-cancel-booking]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = btn.getAttribute('data-cancel-booking');
-          await fetch(`${API_BASE}/api/admin/bookings/${id}`, {
+          await apiRequest(`/api/admin/bookings/${id}`, {
             method: 'PATCH',
-            headers: authHeaders(),
-            body: JSON.stringify({ booking_status: 'CANCELLED' })
+            body: { booking_status: 'CANCELLED' }
           });
           refreshOverview();
         });
@@ -664,10 +872,9 @@
       tbody.querySelectorAll('[data-refund-booking]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = btn.getAttribute('data-refund-booking');
-          await fetch(`${API_BASE}/api/admin/bookings/${id}`, {
+          await apiRequest(`/api/admin/bookings/${id}`, {
             method: 'PATCH',
-            headers: authHeaders(),
-            body: JSON.stringify({ booking_status: 'CANCELLED', payment_status: 'REFUNDED' })
+            body: { booking_status: 'CANCELLED', payment_status: 'REFUNDED' }
           });
           refreshOverview();
         });
@@ -687,19 +894,17 @@
 
     document.getElementById('manual-block-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const resp = await fetch(`${API_BASE}/api/admin/bookings/manual-block`, {
+      const res = await apiRequest('/api/admin/bookings/manual-block', {
         method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({
+        body: {
           property_id: Number(document.getElementById('mb-property').value),
           check_in: document.getElementById('mb-checkin').value,
           check_out: document.getElementById('mb-checkout').value,
           guest_name: document.getElementById('mb-reason').value
-        })
+        }
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        alert(data.error || 'Error creando bloqueo manual');
+      if (!res.ok) {
+        alert(res.data.error || 'Error creando bloqueo manual');
         return;
       }
       e.target.reset();
@@ -750,9 +955,8 @@
 
       list.querySelectorAll('[data-del-feed]').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          await fetch(`${API_BASE}/api/admin/ical-feeds/${btn.getAttribute('data-del-feed')}`, {
-            method: 'DELETE',
-            headers: authHeaders()
+          await apiRequest(`/api/admin/ical-feeds/${btn.getAttribute('data-del-feed')}`, {
+            method: 'DELETE'
           });
           refreshOverview();
         });
@@ -776,14 +980,13 @@
       const propId = Number(document.getElementById('ical-property-selector').value);
       const platform = document.getElementById('ical-platform').value;
       const ical_url = document.getElementById('ical-url-input').value.trim();
-      const resp = await fetch(`${API_BASE}/api/admin/properties/${propId}/ical-feeds`, {
+      const res = await apiRequest(`/api/admin/properties/${propId}/ical-feeds`, {
         method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ platform, ical_url })
+        body: { platform, ical_url }
       });
-      if (resp.ok) {
+      if (res.ok) {
         document.getElementById('ical-url-input').value = '';
-        await fetch(`${API_BASE}/api/admin/properties/${propId}/sync-icals`, { method: 'POST', headers: authHeaders() });
+        await apiRequest(`/api/admin/properties/${propId}/sync-icals`, { method: 'POST' });
         refreshOverview();
       }
     });
@@ -793,7 +996,7 @@
       const propId = Number(document.getElementById('ical-property-selector').value);
       btn.disabled = true;
       btn.textContent = 'Sincronizando...';
-      await fetch(`${API_BASE}/api/admin/properties/${propId}/sync-icals`, { method: 'POST', headers: authHeaders() });
+      await apiRequest(`/api/admin/properties/${propId}/sync-icals`, { method: 'POST' });
       await refreshOverview();
       btn.disabled = false;
       btn.textContent = 'Sincronizar Ahora';
@@ -803,7 +1006,7 @@
       const btn = document.getElementById('global-sync-btn');
       btn.disabled = true;
       btn.textContent = 'Sincronizando...';
-      await fetch(`${API_BASE}/api/cron/sync-icals`, { method: 'POST', headers: authHeaders() });
+      await apiRequest('/api/cron/sync-icals', { method: 'POST' });
       await refreshOverview();
       btn.disabled = false;
       btn.textContent = 'Sincronizar Todos (iCal)';
@@ -830,10 +1033,9 @@
       e.preventDefault();
       const propId = Number(document.getElementById('rates-property-selector').value);
       const msgEl = document.getElementById('rates-save-msg');
-      const resp = await fetch(`${API_BASE}/api/admin/properties/${propId}`, {
+      const res = await apiRequest(`/api/admin/properties/${propId}`, {
         method: 'PUT',
-        headers: authHeaders(),
-        body: JSON.stringify({
+        body: {
           name: document.getElementById('rate-name').value.trim(),
           is_active: document.getElementById('rate-active').checked,
           base_price_per_night: Number(document.getElementById('rate-price').value),
@@ -842,9 +1044,9 @@
           capacity: Number(document.getElementById('rate-capacity').value),
           description: document.getElementById('rate-desc').value.trim(),
           rules: document.getElementById('rate-rules').value.split('\n').filter(Boolean)
-        })
+        }
       });
-      if (resp.ok) {
+      if (res.ok) {
         msgEl.textContent = '✓ Tarifas y reglas guardadas correctamente.';
         setTimeout(() => { msgEl.textContent = ''; }, 3000);
         refreshOverview();

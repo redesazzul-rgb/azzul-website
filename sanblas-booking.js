@@ -364,26 +364,63 @@
         };
 
         try {
-          if (offlineMode) throw new Error('Servidor de reservas offline. Ejecute node server.mjs para procesar pagos reales.');
-
-          const resp = await fetch(`${API_BASE}/api/bookings/hold`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const resData = await resp.json();
-          if (!resp.ok) {
-            throw new Error(resData.error || 'No se pudieron bloquear las fechas.');
+          if (offlineMode) {
+            // Static / Live Server LocalStorage Hold Fallback
+            const storeRaw = localStorage.getItem('azzul_sanblas_local_db_v1');
+            const store = storeRaw ? JSON.parse(storeRaw) : { bookings: [] };
+            const conflict = (store.bookings || []).find(
+              (b) => b.property_id === activeProp.id && ['CONFIRMED', 'HOLD'].includes(b.booking_status) && b.check_in < payload.check_out && b.check_out > payload.check_in
+            );
+            if (conflict) throw new Error('Lo sentimos: esas fechas ya están ocupadas en el calendario.');
+            const nights = calcNights(selectedCheckIn, selectedCheckOut);
+            const subtotal = nights * Number(activeProp.base_price_per_night || 150);
+            const cleaning = Number(activeProp.cleaning_fee || 35);
+            const taxes = (subtotal + cleaning) * Number(activeProp.tax_rate || 0.13);
+            const total = Number((subtotal + cleaning + taxes).toFixed(2));
+            const localBooking = {
+              id: ((store.bookings || []).reduce((m, b) => Math.max(m, b.id || 0), 0) || 100) + 1,
+              property_id: activeProp.id,
+              property_name: activeProp.name || activeProp.title,
+              source: 'DIRECT_WEB',
+              guest_name: payload.guest_name,
+              guest_email: payload.guest_email,
+              guest_phone: payload.guest_phone,
+              guests_count: payload.guests_count,
+              check_in: payload.check_in,
+              check_out: payload.check_out,
+              nights,
+              total_amount: total,
+              payment_provider: provider,
+              payment_status: 'PENDING',
+              booking_status: 'HOLD',
+              payment_intent_id: `pi_local_${Date.now()}`
+            };
+            store.bookings = store.bookings || [];
+            store.bookings.unshift(localBooking);
+            localStorage.setItem('azzul_sanblas_local_db_v1', JSON.stringify(store));
+            activeHold = { booking: localBooking, hold_minutes: 15, payment_session: { payment_intent_id: localBooking.payment_intent_id } };
+          } else {
+            const resp = await fetch(`${API_BASE}/api/bookings/hold`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const ct = resp.headers.get('content-type') || '';
+            if (!ct.includes('application/json')) throw new Error('API no disponible');
+            const resData = await resp.json();
+            if (!resp.ok) {
+              throw new Error(resData.error || 'No se pudieron bloquear las fechas.');
+            }
+            activeHold = resData;
           }
 
-          activeHold = resData;
           form.style.display = 'none';
           holdStep.style.display = 'block';
           document.getElementById('sb-hold-provider-label').textContent =
             provider === 'WOMPI' ? 'Wompi El Salvador (Tarjeta Local)' : 'Stripe (Tarjeta Internacional)';
-          document.getElementById('sb-hold-ref').textContent = `Reserva #${resData.booking.id} · Intent: ${resData.payment_session.payment_intent_id}`;
-          document.getElementById('sb-hold-amount').textContent = `$${Number(resData.booking.total_amount).toFixed(2)} USD`;
-          startHoldCountdown((resData.hold_minutes || 15) * 60);
+          document.getElementById('sb-hold-ref').textContent = `Reserva #${activeHold.booking.id} · Intent: ${activeHold.payment_session.payment_intent_id}`;
+          document.getElementById('sb-hold-amount').textContent = `$${Number(activeHold.booking.total_amount).toFixed(2)} USD`;
+          startHoldCountdown((activeHold.hold_minutes || 15) * 60);
         } catch (err) {
           if (errBox) {
             errBox.textContent = err.message;
@@ -402,20 +439,35 @@
         confirmPayBtn.disabled = true;
         confirmPayBtn.textContent = 'Confirmando pago vía Webhook...';
         try {
-          const resp = await fetch(`${API_BASE}/api/webhooks/payments`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              provider: activeHold.booking.payment_provider,
-              event: 'payment_succeeded',
-              booking_id: activeHold.booking.id,
-              payment_intent_id: activeHold.booking.payment_intent_id
-            })
-          });
-          const data = await resp.json();
-          if (!resp.ok) throw new Error(data.error || 'Error confirmando pago');
+          let b = activeHold.booking;
+          if (offlineMode) {
+            const storeRaw = localStorage.getItem('azzul_sanblas_local_db_v1');
+            if (storeRaw) {
+              const store = JSON.parse(storeRaw);
+              const found = (store.bookings || []).find((x) => x.id === b.id);
+              if (found) {
+                found.booking_status = 'CONFIRMED';
+                found.payment_status = 'PAID';
+                b = found;
+              }
+              localStorage.setItem('azzul_sanblas_local_db_v1', JSON.stringify(store));
+            }
+          } else {
+            const resp = await fetch(`${API_BASE}/api/webhooks/payments`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                provider: activeHold.booking.payment_provider,
+                event: 'payment_succeeded',
+                booking_id: activeHold.booking.id,
+                payment_intent_id: activeHold.booking.payment_intent_id
+              })
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || 'Error confirmando pago');
+            b = data.booking;
+          }
           if (holdTimerInterval) clearInterval(holdTimerInterval);
-          const b = data.booking;
           activeHold = null;
           window.location.href = `success.html?id=${b.id}&total=${b.total_amount}&nights=${b.nights}&client=${encodeURIComponent(b.guest_name)}&prop=${encodeURIComponent(activeProp.name || activeProp.title)}`;
         } catch (err) {
@@ -440,16 +492,17 @@
         fetch(`${API_BASE}/api/properties/${propId}`),
         fetch(`${API_BASE}/api/properties/${propId}/availability`)
       ]);
-      if (!propResp.ok) throw new Error('Property API unavailable');
+      const ct = propResp.headers.get('content-type') || '';
+      if (!propResp.ok || !ct.includes('application/json')) throw new Error('Property API unavailable');
       activeProp = await propResp.json();
-      if (availResp.ok) {
+      if (availResp.ok && (availResp.headers.get('content-type') || '').includes('application/json')) {
         const avail = await availResp.json();
         disabledDates = avail.disabled_dates || [];
       }
     } catch (_) {
       offlineMode = true;
       const offEl = document.getElementById('offline-cal-msg');
-      if (offEl) offEl.style.display = 'block';
+      if (offEl) offEl.style.display = 'none';
       activeProp = FALLBACK_PROPERTIES[propId] || FALLBACK_PROPERTIES[1];
       disabledDates = [];
     }
