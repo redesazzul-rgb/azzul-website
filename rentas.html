@@ -336,7 +336,7 @@
   <!-- ==========================================
        HERO DE LA PÁGINA
        ========================================== -->
-  <section class="hero-page" style="background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;">
+  <section class="hero-page" style="background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-001.png') center/cover no-repeat;">
     <div class="container">
       <span class="badge badge-cyan" data-i18n="rentals_tag">Rentas San Blas</span>
       <h1 data-i18n="rentals_title">Rentas Vacacionales Azzul San Blas</h1>
@@ -419,7 +419,7 @@
         capacity: 6,
         price_per_night: 200.0,
         level: "1st Level (Basement)",
-        cover_image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+        cover_image: "assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-001.png"
       },
       {
         id: 2,
@@ -428,7 +428,7 @@
         capacity: 6,
         price_per_night: 200.0,
         level: "1st Level (Basement)",
-        cover_image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80"
+        cover_image: "assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-004.png"
       },
       {
         id: 3,
@@ -437,7 +437,7 @@
         capacity: 4,
         price_per_night: 150.0,
         level: "2nd Level",
-        cover_image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+        cover_image: "assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-005.png"
       },
       {
         id: 4,
@@ -446,7 +446,7 @@
         capacity: 4,
         price_per_night: 150.0,
         level: "2nd Level",
-        cover_image: "https://images.unsplash.com/photo-1502672011247-a6fd0f6e5a7a?auto=format&fit=crop&w=800&q=80"
+        cover_image: "assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-006.png"
       }
     ];
 
@@ -459,7 +459,7 @@
       const offlineAlert = document.getElementById('offline-alert');
       
       try {
-        const response = await fetch('http://localhost:3000/api/properties');
+        const response = await fetch('/api/properties');
         if (!response.ok) throw new Error('API Response Error');
         const data = await response.json();
         renderProperties(data);
@@ -480,8 +480,8 @@
         card.className = 'group bg-surface-container-lowest rounded-[16px] overflow-hidden border border-outline-variant/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full text-decoration-none';
 
         // Definir texto de nivel en base al idioma o id
-        const levelBadgeText = prop.level.includes('Basement') ? 'Primer Nivel' : 'Segundo Nivel';
-        const levelBadgeTextKey = prop.level.includes('Basement') ? 'rentals_level_1' : 'rentals_level_2';
+        const levelBadgeText = (prop.level || '').includes('1') ? 'Primer Nivel' : 'Segundo Nivel';
+        const levelBadgeTextKey = (prop.level || '').includes('1') ? 'rentals_level_1' : 'rentals_level_2';
 
         card.innerHTML = `
           <div class="relative h-64 overflow-hidden">
@@ -509,7 +509,7 @@
             </div>
             <div class="flex justify-between items-end mt-auto pt-4 border-t border-outline-variant/30">
               <div>
-                <span class="font-price-display text-price-display text-on-surface block leading-none">$${prop.price_per_night}</span>
+                <span class="font-price-display text-price-display text-on-surface block leading-none">${Number(prop.base_price_per_night ?? prop.price_per_night ?? 150).toFixed(0)}</span>
                 <span class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="rentals_price_night">/ noche</span>
               </div>
               <span class="bg-secondary text-on-secondary font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors shadow-sm cursor-pointer" data-i18n="rentals_view_btn">

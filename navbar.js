@@ -106,7 +106,7 @@
                 <span class="azzul-drop-dot" style="background: #1FABE2;"></span>
                 <span class="azzul-drop-text">
                   <strong data-i18n="nav_bp_sub_siliconas">Selladores de Silicona</strong>
-                  <small data-i18n="nav_bp_sub_siliconas_desc">7 Selladores PRO Elastoméricos</small>
+                  <small data-i18n="nav_bp_sub_siliconas_desc">8 Selladores PRO Elastoméricos</small>
                 </span>
               </a>
 

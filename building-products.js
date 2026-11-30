@@ -1,6 +1,6 @@
 /* ==========================================================================
    AZZUL BUILDING PRODUCTS — DATA ENGINE, CATALOG & TECHNICAL SHEET INSPECTOR
-   Bilingual (ES / EN) • 25 Standardized Products (7 Silicones + 18 Cementitious/Pastes)
+   Bilingual (ES / EN) • 26 Standardized Products (8 Silicones + 18 Cementitious/Pastes)
    ========================================================================== */
 
 const AZZUL_BP_FAMILIES = {
@@ -15,15 +15,15 @@ const AZZUL_BP_FAMILIES = {
     es: {
       badge: 'LÍNEA ELASTOMÉRICA PROFESIONAL',
       name: 'Línea de Selladores de Silicona PRO',
-      subtitle: 'Cartuchos 300 mL / Salchichas 600 mL • 7 Formulaciones Especializadas',
-      description: 'Selladores de silicona de grado arquitectónico e industrial formulados para acristalamiento, fachadas, baños, carpintería metálica, piedra natural y protección pasiva cortafuego.',
+      subtitle: 'Cartuchos 300 mL / Salchichas 600 mL • 8 Formulaciones Especializadas',
+      description: 'Selladores de silicona de grado arquitectónico e industrial formulados para acristalamiento, fachadas, baños y uso sanitario, carpintería metálica, piedra natural y protección pasiva cortafuego.',
       packagingLabel: 'Cartucho 300 mL / Salchicha 600 mL'
     },
     en: {
       badge: 'PROFESSIONAL ELASTOMERIC LINE',
       name: 'PRO Silicone Sealants Line',
-      subtitle: '300 mL Cartridges / 600 mL Sausages • 7 Specialized Formulations',
-      description: 'Architectural and industrial-grade silicone sealants formulated for glazing, facades, sanitary areas, window frames, natural stone, and passive firestop protection.',
+      subtitle: '300 mL Cartridges / 600 mL Sausages • 8 Specialized Formulations',
+      description: 'Architectural and industrial-grade silicone sealants formulated for glazing, facades, sanitary & wet areas, window frames, natural stone, and passive firestop protection.',
       packagingLabel: '300 mL Cartridge / 600 mL Sausage'
     }
   },
@@ -146,7 +146,7 @@ const AZZUL_BP_FAMILIES = {
 
 const AZZUL_BUILDING_PRODUCTS = [
   // =========================================================================
-  // LÍNEA DE SELLADORES DE SILICONA (7 PRODUCTOS)
+  // LÍNEA DE SELLADORES DE SILICONA (8 PRODUCTOS PRO)
   // =========================================================================
   {
     id: 'glassfix-pro',
@@ -154,11 +154,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 12.5,
+    cureType: { es: 'Silicona 100% Neutro / Acristalamiento', en: '100% Neutral Glazing Silicone' },
+    primaryApp: { es: 'Vidrio, Aluminio y Fachadas', en: 'Glass, Aluminum & Facades' },
+    movementCap: '±25%',
     normOrClass: 'ISO 11600 G 25 LM',
     accentColor: '#38bdf8',
     bandGradient: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s6.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s6.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/glassfix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/glassfix.png',
+    previewImage: 'assets/AZZUL-Housing/1.jpg',
     es: {
       name: 'GlassFIX PRO',
       categoryTitle: 'Sellador de Silicona • Vidrio y Aluminio',
@@ -210,11 +215,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 12.0,
+    cureType: { es: 'Silicona Acética Multiuso', en: 'Multi-Purpose Acetoxy Silicone' },
+    primaryApp: { es: 'Sellado General Interior y Exterior', en: 'General Interior & Exterior Sealing' },
+    movementCap: '±25%',
     normOrClass: 'ASTM C920 Clase 25',
     accentColor: '#1d4ed8',
     bandGradient: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s1.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s1.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/versafix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/versafix.png',
+    previewImage: 'assets/hogar/01_Cocinas/AZZ-COC-001.png',
     es: {
       name: 'VersaFIX PRO',
       categoryTitle: 'Sellador de Silicona • Multiuso General',
@@ -261,16 +271,82 @@ const AZZUL_BUILDING_PRODUCTS = [
     }
   },
   {
+    id: 'sanifix-pro',
+    code: 'SaniFIX PRO',
+    family: 'silicones',
+    packagingType: 'cartridge',
+    weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 12.2,
+    cureType: { es: 'Silicona Sanitaria Antihongos', en: 'Sanitary Anti-Mold Silicone' },
+    primaryApp: { es: 'Uso Sanitario y Zonas Húmedas', en: 'Sanitary Fixtures & Wet Zones' },
+    movementCap: '±20%',
+    normOrClass: 'EN 15651-3 Clase S (Sanitario)',
+    accentColor: '#10b981',
+    bandGradient: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/sanifix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/sanifix.png',
+    previewImage: 'assets/hogar/02_Banos/AZZ-BAN-005.png',
+    es: {
+      name: 'SaniFIX PRO',
+      categoryTitle: 'Sellador de Silicona • Uso Sanitario',
+      tagline: 'Protección Antimoho Permanente • Sellado Hermético • Acabado Cristalino y Blanco',
+      packagingDetail: 'Cartucho rígido de 300 mL y Salchicha de 600 mL',
+      tempRange: '+5°C a +40°C',
+      shelfLife: '12 meses en envase original cerrado',
+      yieldSummary: 'Aprox. 12.2 m lineales por cartucho de 300 mL (cordón 5x5 mm)',
+      description: 'Sellador de silicona de grado sanitario diseñado específicamente para sellado perimetral de lavamanos, inodoros, regaderas, tinas y mobiliario de baño. Su barrera fungicida evita manchas oscuras por humedad y soporta limpieza frecuente.',
+      uses: [
+        'Sellado impermeable alrededor de sanitarios, lavamanos, vanities y tinas',
+        'Juntas entre cerámica esmaltada, porcelanato, vidrio templado y acero inoxidable',
+        'Baños residenciales, hoteleros, gimnasios y vestidores de alto tráfico',
+        'Uniones elásticas resistentes a vapor continuo y productos de desinfección'
+      ],
+      steps: [
+        { title: '1. Limpieza y Secado Total', text: 'Limpie y desinfecte los bordes de la junta eliminando restos de jabón o sellador previo; asegure secado completo.' },
+        { title: '2. Enmascarado de Precisión', text: 'Coloque cinta adhesiva paralela a ambos lados de la junta para obtener un perfil limpio y uniforme.' },
+        { title: '3. Aplicación Continua', text: 'Aplique SaniFIX PRO en un solo trazo constante llenando completamente el encuentro sanitario.' },
+        { title: '4. Perfilado y Curado', text: 'Alise en ángulo de 45° dentro de los primeros 8 minutos y retire la cinta. Exposición al agua tras 12–24 horas.' }
+      ]
+    },
+    en: {
+      name: 'SaniFIX PRO',
+      categoryTitle: 'Silicone Sealant • Sanitary Use',
+      tagline: 'Permanent Anti-Mold Shield • Watertight Seal • Clean White & Clear Finish',
+      packagingDetail: '300 mL rigid cartridge & 600 mL sausage',
+      tempRange: '+5°C to +40°C',
+      shelfLife: '12 months in unopened original container',
+      yieldSummary: 'Approx. 12.2 linear meters per 300 mL cartridge (5x5 mm bead)',
+      description: 'Sanitary-grade silicone sealant engineered specifically for perimeter sealing of sinks, toilets, showers, tubs, and bathroom vanities. Its fungicidal shield prevents dark moisture staining and withstands frequent cleaning.',
+      uses: [
+        'Watertight sealing around toilets, sinks, vanities, and bathtubs',
+        'Joints between glazed ceramic, porcelain, tempered glass, and stainless steel',
+        'Residential, hospitality, gym, and high-traffic locker room bathrooms',
+        'Elastic joints resistant to continuous steam and disinfecting cleaners'
+      ],
+      steps: [
+        { title: '1. Clean & Dry Thoroughly', text: 'Clean and sanitize joint surfaces to remove soap residue or old caulk; ensure completely dry.' },
+        { title: '2. Precision Masking', text: 'Apply masking tape parallel to both sides of the joint for crisp architectural lines.' },
+        { title: '3. Continuous Bead', text: 'Extrude SaniFIX PRO in a steady pass completely filling the fixture-to-wall seam.' },
+        { title: '4. Tooling & Cure', text: 'Tool at a 45° bevel within 8 minutes and remove tape immediately. Water-ready after 12–24 hours.' }
+      ]
+    }
+  },
+  {
     id: 'hygienfix-pro',
     code: 'HygienFIX PRO',
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 12.0,
+    cureType: { es: 'Silicona Fungicida Activa XS1', en: 'Active Fungicide XS1 Silicone' },
+    primaryApp: { es: 'Baño, Cocina y Áreas Clínicas', en: 'Bathroom, Kitchen & Clinical Areas' },
+    movementCap: '±25%',
     normOrClass: 'EN 15651-3 Clase XS1 (Sanitario)',
     accentColor: '#0d9488',
     bandGradient: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s7.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s7.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/hygienfix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/hygienfix.png',
+    previewImage: 'assets/hogar/02_Banos/AZZ-BAN-003.png',
     es: {
       name: 'HygienFIX PRO',
       categoryTitle: 'Sellador de Silicona • Baño y Cocina (Antihongos)',
@@ -322,11 +398,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 11.5,
+    cureType: { es: 'Silicona Neutra Bajo Módulo', en: 'Low-Modulus Neutral Silicone' },
+    primaryApp: { es: 'Marcos de Ventanas y Puertas', en: 'Window & Door Perimeter Frames' },
+    movementCap: '±25%',
     normOrClass: 'EN 15651-1 F EXT-INT CC 25LM',
     accentColor: '#475569',
     bandGradient: 'linear-gradient(135deg, #1e293b 0%, #475569 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s5.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s5.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/framefix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/framefix.png',
+    previewImage: 'assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-001.png',
     es: {
       name: 'FrameFIX PRO',
       categoryTitle: 'Sellador de Silicona • Ventanas y Puertas',
@@ -378,11 +459,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 10.5,
+    cureType: { es: 'Silicona Estructural Alto Módulo', en: 'High-Modulus Structural Silicone' },
+    primaryApp: { es: 'Fachadas, Paneles y Obra Pesada', en: 'Facades, Precast Panels & Heavy Duty' },
+    movementCap: '±50%',
     normOrClass: 'ASTM C920 Clase 50 / Estructural',
     accentColor: '#b45309',
     bandGradient: 'linear-gradient(135deg, #78350f 0%, #d97706 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s2.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s2.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/heavyfix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/heavyfix.png',
+    previewImage: 'assets/AZZUL-Housing/5.jpg',
     es: {
       name: 'HeavyFIX PRO',
       categoryTitle: 'Sellador de Silicona • Alta Resistencia (Heavy Duty)',
@@ -434,11 +520,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 9.5,
+    cureType: { es: 'Silicona Cortafuego Ignífuga 4h', en: '4-Hour Firestop Elastomeric Silicone' },
+    primaryApp: { es: 'Barreras Cortafuego y Muros ICF', en: 'Firestop Barriers & ICF Walls' },
+    movementCap: '±25%',
     normOrClass: 'UL 1479 / ASTM E814 / EN 1366-4 (Hasta 4h)',
     accentColor: '#dc2626',
     bandGradient: 'linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s4.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s4.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/mfuegofix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/mfuegofix.png',
+    previewImage: 'assets/AZZUL-Housing/10.jpg',
     es: {
       name: 'FuegoFIX PRO',
       categoryTitle: 'Sellador de Silicona • Cortafuego (Firestop)',
@@ -490,11 +581,16 @@ const AZZUL_BUILDING_PRODUCTS = [
     family: 'silicones',
     packagingType: 'cartridge',
     weightOrVolume: '300 mL / 600 mL',
+    yieldMeters: 11.0,
+    cureType: { es: 'Silicona Neutra No-Staining', en: 'Non-Staining Neutral Cure Silicone' },
+    primaryApp: { es: 'Mármol, Granito, Cuarzo y Piedra', en: 'Marble, Granite, Quartz & Natural Stone' },
+    movementCap: '±25%',
     normOrClass: 'ISO 11600 F&G 25LM • No-Staining',
     accentColor: '#78350f',
     bandGradient: 'linear-gradient(135deg, #451a03 0%, #78350f 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/m-s3.png',
-    labelImage: 'assets/BUILDING PRODUCTS/m-s3.png',
+    mockupImage: 'assets/BUILDING PRODUCTS/silicones/stonefix.png',
+    labelImage: 'assets/BUILDING PRODUCTS/silicones/stonefix.png',
+    previewImage: 'assets/hogar/01_Cocinas/AZZ-COC-005.png',
     es: {
       name: 'StoneFIX PRO',
       categoryTitle: 'Sellador de Silicona • Piedra Natural (Fórmula Neutra)',
@@ -553,8 +649,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 15824 • Masilla Interior',
     accentColor: '#134e4a',
     bandGradient: 'linear-gradient(135deg, #134e4a 0%, #0f766e 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP3.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP3.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/p30.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/p30.png',
     es: {
       name: 'P30 • Masilla Interior Lista para Usar',
       categoryTitle: 'Familia 1: Preparación y Masillas • Cubeta 25 kg',
@@ -609,8 +705,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 15824 • Masilla Exterior Intemperie',
     accentColor: '#134e4a',
     bandGradient: 'linear-gradient(135deg, #134e4a 0%, #047857 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP2.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP2.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/p40.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/p40.png',
     es: {
       name: 'P40 • Masilla Exterior Resistente a la Intemperie',
       categoryTitle: 'Familia 1: Preparación y Masillas • Cubeta 25 kg',
@@ -665,8 +761,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'ASTM C475 • Compuesto Juntas y Drywall',
     accentColor: '#134e4a',
     bandGradient: 'linear-gradient(135deg, #064e3b 0%, #134e4a 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-PREP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/jc90.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/jc90.png',
     es: {
       name: 'JC90 • Compuesto Multiuso Juntas y Drywall',
       categoryTitle: 'Familia 1: Preparación y Masillas • Cubeta 20 kg',
@@ -725,8 +821,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Promotor de Adherencia Acrílico',
     accentColor: '#0f4c5c',
     bandGradient: 'linear-gradient(135deg, #0f4c5c 0%, #115e59 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/bp10.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/bp10.png',
     es: {
       name: 'BP10 • Imprimante Acrílico de Adherencia Multiuso',
       categoryTitle: 'Familia 2: Imprimantes e Impermeabilizantes • Cubeta 20 kg',
@@ -781,8 +877,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'ASTM D6083 • Membrana Acrílica Elastomérica',
     accentColor: '#0f4c5c',
     bandGradient: 'linear-gradient(135deg, #0f4c5c 0%, #0284c7 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/wp10.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/wp10.png',
     es: {
       name: 'WP10 • Impermeabilizante Acrílico Elastomérico',
       categoryTitle: 'Familia 2: Imprimantes e Impermeabilizantes • Cubeta 20 kg',
@@ -837,8 +933,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 14891 CM O1P • Impermeabilizante Flexible Bajo Baldosas',
     accentColor: '#115e59',
     bandGradient: 'linear-gradient(135deg, #115e59 0%, #0d9488 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/k50.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/k50.png',
     es: {
       name: 'K50 • Membrana Impermeabilizante Cementosa Flexible',
       categoryTitle: 'Familia 2: Imprimantes e Impermeabilizantes • Cubeta 20 kg',
@@ -893,8 +989,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 1504-2 • Presión Hidrostática Positiva y Negativa',
     accentColor: '#0f4c5c',
     bandGradient: 'linear-gradient(135deg, #164e63 0%, #0f4c5c 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/rc60.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/rc60.png',
     es: {
       name: 'RC60 • Recubrimiento Impermeable para Cisternas y Muros',
       categoryTitle: 'Familia 2: Imprimantes e Impermeabilizantes • Cubeta 20 kg',
@@ -949,8 +1045,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'ASTM C1059 Tipo II • Resina Puente de Adherencia',
     accentColor: '#115e59',
     bandGradient: 'linear-gradient(135deg, #0f766e 0%, #115e59 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-IMP1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/r50.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/r50.png',
     es: {
       name: 'R50 • Resina Acrílica Puente de Adherencia y Aditivo',
       categoryTitle: 'Familia 2: Imprimantes e Impermeabilizantes • Cubeta 20 kg',
@@ -1009,8 +1105,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'ASTM C1107 / EN 1504-6 • Precision Grout',
     accentColor: '#7f1d1d',
     bandGradient: 'linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/gp55.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/gp55.png',
     es: {
       name: 'GP55 • Mortero Sin Contracción (Grout)',
       categoryTitle: 'Familia 3: Morteros y Alta Resistencia • Saco Kraft 20 kg',
@@ -1065,8 +1161,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 1504-3 Clase R4 • Reparación Estructural',
     accentColor: '#7f1d1d',
     bandGradient: 'linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/rm50.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/rm50.png',
     es: {
       name: 'RM50 • Mortero Estructural de Reparación',
       categoryTitle: 'Familia 3: Morteros y Alta Resistencia • Saco Kraft 20 kg',
@@ -1121,8 +1217,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 13813 CT-C30-F7 • Autonivelante',
     accentColor: '#7f1d1d',
     bandGradient: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/fl30.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/fl30.png',
     es: {
       name: 'FL30 • Mortero Autonivelante de Alta Fluidez',
       categoryTitle: 'Familia 3: Morteros y Alta Resistencia • Saco Kraft 20 kg',
@@ -1177,8 +1273,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 13888 CG2 WA • Boquilla / Porcelana Antihongos',
     accentColor: '#7f1d1d',
     bandGradient: 'linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-MORT1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/cg2.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/cg2.png',
     es: {
       name: 'CG2 • Boquilla / Porcelana Cementosa Mejorada',
       categoryTitle: 'Familia 3: Morteros y Alta Resistencia • Saco Kraft 20 kg',
@@ -1237,8 +1333,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Norma EN 12004 C1',
     accentColor: '#1d7a74',
     bandGradient: 'linear-gradient(135deg, #2d8a83 0%, #164e63 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/ea20.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/ea20.png',
     es: {
       name: 'EA20 • Adhesivo Cerámico Cementoso Estándar Mejorado',
       categoryTitle: 'Familia 4: Adhesivos Cerámicos • Saco Kraft 20 kg',
@@ -1293,8 +1389,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Norma EN 12004 C1T • Antideslizante',
     accentColor: '#0e7490',
     bandGradient: 'linear-gradient(135deg, #0d9488 0%, #0e7490 50%, #155e75 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/ea25.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/ea25.png',
     es: {
       name: 'EA25 • Adhesivo Cerámico Antideslizante para Muros',
       categoryTitle: 'Familia 4: Adhesivos Cerámicos • Saco Kraft 20 kg',
@@ -1349,8 +1445,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Norma EN 12004 C2T • Especial Porcelanato',
     accentColor: '#0284c7',
     bandGradient: 'linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #1e3a8a 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/ea30.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/ea30.png',
     es: {
       name: 'EA30 • Adhesivo Especial para Porcelanato Interior/Exterior',
       categoryTitle: 'Familia 4: Adhesivos Cerámicos • Saco Kraft 20 kg',
@@ -1405,8 +1501,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Norma EN 12004 C2TE • Tiempo Abierto Extendido',
     accentColor: '#1d4ed8',
     bandGradient: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #172554 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/ea35.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/ea35.png',
     es: {
       name: 'EA35 • Adhesivo de Alto Desempeño y Tráfico Pesado',
       categoryTitle: 'Familia 4: Adhesivos Cerámicos • Saco Kraft 20 kg',
@@ -1461,8 +1557,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'Norma EN 12004 C2TE S1 • Flexible Gran Formato',
     accentColor: '#312e81',
     bandGradient: 'linear-gradient(135deg, #3730a3 0%, #1e1b4b 60%, #0f172a 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/C-TAG-ADHE1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/ea45.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/ea45.png',
     es: {
       name: 'EA45 • Adhesivo Flexible Gran Formato y Piso sobre Piso',
       categoryTitle: 'Familia 4: Adhesivos Cerámicos • Saco Kraft 20 kg',
@@ -1521,8 +1617,8 @@ const AZZUL_BUILDING_PRODUCTS = [
     normOrClass: 'EN 15824 • Recubrimiento Texturizado Acrílico',
     accentColor: '#5b1316',
     bandGradient: 'linear-gradient(135deg, #5b1316 0%, #7f1d1d 100%)',
-    mockupImage: 'assets/BUILDING PRODUCTS/B-TAG-RECUB1.jpg',
-    labelImage: 'assets/BUILDING PRODUCTS/B-TAG-RECUB1.jpg',
+    mockupImage: 'assets/BUILDING PRODUCTS/cementos/at60.png',
+    labelImage: 'assets/BUILDING PRODUCTS/cementos/at60.png',
     es: {
       name: 'AT60 • Recubrimiento Texturizado Acrílico',
       categoryTitle: 'Familia 5: Acabados Decorativos • Cubeta 20 kg',
@@ -1598,52 +1694,33 @@ function renderPackagingArtwork(product, lang) {
     `;
   }
 
-  // 2. Cubetas Plásticas (Familias 1, 2 y 5 — Codificación Cromática + Mockup 3D de Cubeta con Arte B-TAG)
+  // 2. Cubetas Plásticas (Familias 1, 2 y 5 — Contenedor Circular de Estudio + Mockup 3D Real)
   if (product.packagingType === 'bucket') {
     return `
-      <div class="bp-visual-stage bp-stage-bucket" style="--prod-accent: ${product.accentColor}; --prod-gradient: ${product.bandGradient};">
-        <div class="bp-stage-glow"></div>
+      <div class="bp-visual-stage bp-stage-bucket bp-stage-circular" style="--prod-accent: ${product.accentColor}; --prod-gradient: ${product.bandGradient};">
         <div class="bp-pkg-dual-pill bp-pill-bucket">
           <span class="bp-pkg-dot" style="background: ${product.accentColor};"></span>
           <span>${lang === 'en' ? `Plastic Bucket • ${product.weightOrVolume}` : `Cubeta Plástica • ${product.weightOrVolume}`}</span>
         </div>
-        <div class="bp-bucket-3d" role="img" aria-label="${t.name}">
-          <div class="bp-bucket-lid"></div>
-          <div class="bp-bucket-Rim"></div>
-          <div class="bp-bucket-handle"></div>
-          <div class="bp-bucket-body" style="background: ${product.bandGradient};">
-            <div class="bp-bucket-wave-pattern"></div>
-            <div class="bp-bucket-brand">AZZ<span>UL</span> <small>Building Products</small></div>
-            <div class="bp-bucket-code">${product.code}</div>
-            <div class="bp-bucket-weight">${product.weightOrVolume}</div>
-          </div>
+        <div class="bp-circular-medallion">
+          <div class="bp-circular-ring"></div>
+          <img src="${product.mockupImage}" alt="${t.name}" class="bp-cement-3d-img bp-cement-bucket-img" loading="lazy" decoding="async">
         </div>
         <div class="bp-stage-norm-tag">${product.normOrClass}</div>
       </div>
     `;
   }
 
-  // 3. Sacos Kraft 20 kg (Familias 3 y 4 — Mockup 3D de Saco Kraft con Banda Cromática / Gradiente EN 12004)
+  // 3. Sacos Kraft 20 kg (Familias 3 y 4 — Contenedor Circular de Estudio + Mockup 3D Real)
   return `
-    <div class="bp-visual-stage bp-stage-sack" style="--prod-accent: ${product.accentColor}; --prod-gradient: ${product.bandGradient};">
-      <div class="bp-stage-glow"></div>
+    <div class="bp-visual-stage bp-stage-sack bp-stage-circular" style="--prod-accent: ${product.accentColor}; --prod-gradient: ${product.bandGradient};">
       <div class="bp-pkg-dual-pill bp-pill-sack">
         <span class="bp-pkg-dot" style="background: ${product.accentColor};"></span>
         <span>${lang === 'en' ? `Kraft Sack • ${product.weightOrVolume}` : `Saco Kraft • ${product.weightOrVolume}`}</span>
       </div>
-      <div class="bp-sack-3d" role="img" aria-label="${t.name}">
-        <div class="bp-sack-top-stitch"></div>
-        <div class="bp-sack-upper">
-          <div class="bp-sack-side-code">${product.code}</div>
-          <div class="bp-sack-main-area">
-            <span class="bp-sack-norm-mini">${product.normOrClass}</span>
-            <div class="bp-sack-big-code">${product.code}</div>
-          </div>
-        </div>
-        <div class="bp-sack-lower-band" style="background: ${product.bandGradient};">
-          <div class="bp-sack-brand">AZZ<span>UL</span><small>Building Products</small></div>
-          <div class="bp-sack-weight">${product.weightOrVolume}</div>
-        </div>
+      <div class="bp-circular-medallion">
+        <div class="bp-circular-ring"></div>
+        <img src="${product.mockupImage}" alt="${t.name}" class="bp-cement-3d-img bp-cement-sack-img" loading="lazy" decoding="async">
       </div>
       <div class="bp-stage-norm-tag">${product.normOrClass}</div>
     </div>
@@ -1726,8 +1803,13 @@ function renderPackagingArtwork(product, lang) {
     });
   }
 
-  // Renderizar Pestaña 01: Exclusivamente los 7 Selladores de Silicona PRO
+  // Renderizar Pestaña 01: Exclusivamente los 8 Selladores de Silicona PRO
   function renderSiliconesPane() {
+    if (document.getElementById('circular-silicones-mount') && typeof window.azzulRenderCircularShowcase === 'function') {
+      window.azzulRenderCircularShowcase('siliconas');
+      return;
+    }
+
     const mount = document.getElementById('bp-silicones-mount');
     if (!mount) return;
 
@@ -1747,6 +1829,11 @@ function renderPackagingArtwork(product, lang) {
 
   // Renderizar Pestaña 02: Exclusivamente los 18 Productos Cementicios y Pastas (Fam 1 a Fam 5)
   function renderCementiciosPane() {
+    if (document.getElementById('circular-cementicios-mount') && typeof window.azzulRenderCircularShowcase === 'function') {
+      window.azzulRenderCircularShowcase('cementicios');
+      return;
+    }
+
     const mount = document.getElementById('bp-cementicios-mount');
     if (!mount) return;
 
@@ -1913,10 +2000,10 @@ function renderPackagingArtwork(product, lang) {
           </div>
 
           <div class="bp-modal-cta-box">
-            <a href="contacto.html?interest=products&product=${encodeURIComponent(prod.code)}" class="btn bp-btn-cta-primary" style="width: 100%; justify-content: center;">
-              <span>${lang === 'en' ? `Request Project Quote for ${prod.code}` : `Solicitar Cotización de ${prod.code}`}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
+            <button type="button" class="btn bp-btn-cta-primary" style="width: 100%; justify-content: center;" onclick="window.print()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>${lang === 'en' ? `Print / Save Technical Sheet (${prod.code})` : `Imprimir / Guardar Ficha Técnica (${prod.code})`}</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1993,9 +2080,14 @@ function renderPackagingArtwork(product, lang) {
         });
       }
     }
+
+    window.dispatchEvent(new CustomEvent('azzul:bpTabChanged', { detail: { tab: targetTab } }));
   }
 
-  // Exponer controlador global para sincronización inmediata con navbar.js
+  // Exponer datos y controladores globales para sincronización con navbar.js y circular-showcase.js
+  window.AZZUL_BP_FAMILIES = AZZUL_BP_FAMILIES;
+  window.AZZUL_BUILDING_PRODUCTS = AZZUL_BUILDING_PRODUCTS;
+  window.azzulOpenProductModal = openProductModal;
   window.azzulActivateBpTab = activateBpTab;
 
   document.addEventListener('DOMContentLoaded', () => {

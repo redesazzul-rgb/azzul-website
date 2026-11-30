@@ -5,6 +5,7 @@ node_modules/
 
 .vercel
 .env*
+!.env.example
 
 # Python/Flask environment & local helper scripts
 __pycache__/
@@ -17,6 +18,8 @@ extract_images.py
 # SQLite local database
 *.db
 *.db-journal
+*.db-shm
+*.db-wal
 *.sqlite
 
 # Raw InDesign export folder (curated web assets live in tracked assets/hogar/)

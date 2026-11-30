@@ -687,52 +687,58 @@
 
         </div>
 
-        <!-- Lado Derecho: Calendario y Solicitud de Reserva (Sticky Box) -->
+        <!-- Lado Derecho: Calendario Inteligente, Desglose y Reserva Directa -->
         <div class="lg:col-span-5 xl:col-span-4 relative mt-8 lg:mt-0">
           <div class="sticky top-28 glass-panel rounded-3xl p-6 lg:p-8">
-            
-            <div class="flex justify-between items-baseline mb-6">
+
+            <div class="flex justify-between items-baseline mb-5">
               <div>
                 <span class="font-price-display text-price-display text-primary block leading-none" id="price-value-element">$0</span>
                 <span class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="rentals_price_night">/ noche</span>
               </div>
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Sync iCal Activo</span>
             </div>
 
             <!-- Calendario Rango -->
             <div class="mb-4">
-              <label class="block font-label-md text-label-md text-primary mb-1 text-xs">Seleccionar Fechas (Rango)</label>
-              <input type="text" id="date-range-picker" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm cursor-pointer" placeholder="Seleccione fechas..." readonly>
-              <div id="offline-cal-msg" class="offline-booking-warning text-xs text-amber-600 mt-2 font-medium" style="display: none;">
-                *Servidor offline: Las fechas deshabilitadas son estáticas para fines de demostración.
+              <label class="block font-label-md text-label-md text-primary mb-1 text-xs">Seleccionar Fechas (Entrada → Salida)</label>
+              <input type="text" id="date-range-picker" class="w-full px-4 py-3 bg-white/80 border border-slate-200 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none shadow-sm cursor-pointer" placeholder="Seleccione rango de fechas..." readonly>
+              <div id="sb-date-warning" class="text-xs text-red-600 font-semibold mt-2" style="display:none;"></div>
+              <div id="offline-cal-msg" class="text-xs text-amber-600 mt-2 font-medium" style="display:none;">
+                *Modo demostración: inicie el servidor (node server.mjs) para disponibilidad en tiempo real.
               </div>
             </div>
 
-            <!-- Código de Descuento -->
-            <div class="mb-6">
-              <label class="block font-label-md text-label-md text-primary mb-1 text-xs" data-i18n="rentals_discount_code">Código de Descuento</label>
-              <input type="text" id="discount-code-input" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm" placeholder="Ej. AZZUL10" style="text-transform: uppercase;">
-              <div id="discount-status-msg" style="font-size: 0.8rem; margin-top: 0.3rem; font-weight: 600; display: none;"></div>
+            <!-- Número de Huéspedes -->
+            <div class="mb-5">
+              <label class="block font-label-md text-label-md text-primary mb-1 text-xs" for="sb-guests-count">Huéspedes</label>
+              <input type="number" id="sb-guests-count" min="1" max="6" value="2" class="w-full px-4 py-2.5 bg-white/80 border border-slate-200 rounded-xl font-body-sm text-body-sm text-on-surface outline-none shadow-sm">
             </div>
 
-            <!-- Calculadora de desglose de precio -->
-            <div class="bg-white/60 border border-white/80 rounded-xl p-4 space-y-3 shadow-sm mb-6" id="calc-breakdown" style="display: none;">
+            <!-- Desglose Transparente de Tarifas -->
+            <div class="bg-white/80 border border-slate-200 rounded-xl p-4 space-y-2.5 shadow-sm mb-5" id="calc-breakdown" style="display: none;">
               <div class="flex justify-between items-center text-sm">
-                <span id="calc-nights-text" class="text-on-surface-variant font-medium">$150 x 3 noches</span>
-                <span id="calc-subtotal-val" class="font-bold text-on-surface">$450</span>
+                <span id="calc-nights-text" class="text-on-surface-variant font-medium">$200 x 2 noches</span>
+                <span id="calc-subtotal-val" class="font-bold text-on-surface">$400.00</span>
               </div>
               <div class="flex justify-between items-center text-sm">
-                <span class="text-on-surface-variant font-medium">Tarifa de Limpieza & Tasa</span>
-                <span class="text-green-600 font-semibold">$0 (¡Gratis!)</span>
+                <span class="text-on-surface-variant font-medium">Tarifa de limpieza</span>
+                <span id="calc-cleaning-val" class="font-semibold text-on-surface">$40.00</span>
               </div>
-              <div class="flex justify-between items-center border-t border-outline-variant/30 pt-3 text-base font-bold">
-                <span data-i18n="rentals_total" class="text-primary">Total estimado</span>
-                <span id="calc-total-val" class="text-secondary">$450</span>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-on-surface-variant font-medium">Impuestos (IVA 13%)</span>
+                <span id="calc-tax-val" class="font-semibold text-on-surface">$57.20</span>
+              </div>
+              <div class="flex justify-between items-center border-t border-slate-200 pt-3 text-base font-bold">
+                <span class="text-primary">Total a pagar</span>
+                <span id="calc-total-val" class="text-secondary">$497.20 USD</span>
               </div>
             </div>
 
-            <!-- Botón de Envío -->
-            <button id="request-booking-btn" class="w-full bg-[#00e5ff] text-[#001a48] px-6 py-4 rounded-xl font-headline-md text-[16px] font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none" disabled data-i18n="rentals_book_now">Solicitar Reserva</button>
-
+            <button id="request-booking-btn" class="w-full bg-[#00e5ff] text-[#001a48] px-6 py-4 rounded-xl font-headline-md text-[16px] font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed" disabled>
+              Reservar Directo
+            </button>
+            <p class="text-[11px] text-center text-slate-500 mt-3">Bloqueo temporal atómico de 15 min al iniciar el pago · Sin comisiones de intermediarios.</p>
           </div>
         </div>
 
@@ -741,79 +747,92 @@
   </section>
 
   <!-- ==========================================
-       MODAL DE SOLICITUD DE RESERVA
+       MODAL DE RESERVA DIRECTA + HOLD 15 MIN + STRIPE / WOMPI
        ========================================== -->
   <div class="modal-overlay" id="booking-modal">
-    <div class="modal-box glass-panel rounded-3xl p-6 lg:p-8 max-w-lg w-full relative">
+    <div class="modal-box glass-panel rounded-3xl p-6 lg:p-8 max-w-lg w-full relative max-h-[92vh] overflow-y-auto">
       <button class="modal-close text-primary font-bold text-2xl absolute top-4 right-4 hover:text-secondary transition-colors" id="modal-close-btn">&times;</button>
-      <h3 class="font-headline-lg text-headline-lg text-primary mb-6">Confirmar Solicitud</h3>
-      
-      <form id="reservation-form" class="space-y-6">
-        <input type="hidden" id="form-prop-id">
-        <input type="hidden" id="form-check-in">
-        <input type="hidden" id="form-check-out">
-        <input type="hidden" id="form-discount-code">
+      <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Reserva Directa Segura</h3>
 
-        <div class="bg-surface/80 rounded-2xl p-4 border border-outline-variant/30 mb-6">
-          <p class="font-label-md text-label-md text-primary font-bold mb-1"><span id="modal-prop-title">Villa Aqua</span></p>
-          <p class="font-body-sm text-body-sm text-secondary mb-2" id="modal-dates-text">01 Sep - 05 Sep (4 noches)</p>
-          <p class="font-body-sm text-body-sm font-bold text-on-surface" id="modal-total-text">Total: $800.00</p>
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-5">
+        <p class="font-label-md text-primary font-bold mb-1" id="modal-prop-title">Casa 1 · Villa Aqua</p>
+        <p class="text-sm text-secondary font-semibold mb-1" id="modal-dates-text">—</p>
+        <p class="text-sm font-bold text-slate-900" id="modal-total-text">Total: $0.00 USD</p>
+      </div>
+
+      <div id="sb-checkout-error" class="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-3 mb-4 font-medium" style="display:none;"></div>
+
+      <!-- Paso 1: Datos del Huésped y Pasarela -->
+      <form id="reservation-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-primary mb-1" for="client-name">Nombre Completo</label>
+          <input type="text" id="client-name" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm" required placeholder="Ej. María González">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-primary mb-1" for="client-email">Correo Electrónico</label>
+            <input type="email" id="client-email" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm" required placeholder="maria@ejemplo.com">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-primary mb-1" for="client-phone">Teléfono / WhatsApp</label>
+            <input type="tel" id="client-phone" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm" required placeholder="+503 7777 7777">
+          </div>
         </div>
 
         <div>
-          <label class="block font-label-md text-label-md text-primary mb-1 text-xs" for="client-name" data-i18n="rentals_client_name">Nombre Completo</label>
-          <input type="text" id="client-name" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm" required placeholder="Juan Pérez">
-        </div>
-
-        <div>
-          <label class="block font-label-md text-label-md text-primary mb-1 text-xs" for="client-email" data-i18n="rentals_client_email">Correo Electrónico</label>
-          <input type="email" id="client-email" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm" required placeholder="juan@example.com">
-        </div>
-
-        <div>
-          <label class="block font-label-md text-label-md text-primary mb-1 text-xs" for="client-phone" data-i18n="rentals_client_phone">Número de Teléfono</label>
-          <input type="tel" id="client-phone" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm" required placeholder="+503 7777 7777">
-        </div>
-
-        <div>
-          <label class="block font-label-md text-label-md text-primary mb-2 text-xs">Servicios Extra (Opcionales)</label>
-          <div class="bg-white/60 border border-white/80 rounded-xl p-4 space-y-3 shadow-sm">
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" id="upsell-late-checkout" value="20" class="w-4 h-4 rounded border-outline-variant text-[#00677f] focus:ring-[#00677f]">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Late Check-out - $20.00</span>
+          <label class="block text-xs font-bold uppercase text-primary mb-2">Pasarela de Pago en Línea</label>
+          <div class="space-y-2.5">
+            <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-primary">
+              <input type="radio" name="payment_provider" value="STRIPE" checked class="w-4 h-4 text-primary">
+              <div>
+                <div class="text-sm font-bold text-slate-900">Stripe · Tarjeta Internacional</div>
+                <div class="text-xs text-slate-500">Visa, Mastercard, American Express (USD)</div>
+              </div>
             </label>
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" id="upsell-daily-cleaning" value="15" class="w-4 h-4 rounded border-outline-variant text-[#00677f] focus:ring-[#00677f]">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Limpieza Diaria - $15.00 / día</span>
+            <label class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl cursor-pointer hover:border-primary">
+              <input type="radio" name="payment_provider" value="WOMPI" class="w-4 h-4 text-primary">
+              <div>
+                <div class="text-sm font-bold text-slate-900">Wompi El Salvador</div>
+                <div class="text-xs text-slate-500">Tarjetas locales Banco Agrícola y transferencias</div>
+              </div>
             </label>
           </div>
         </div>
 
         <div>
-          <label class="block font-label-md text-label-md text-primary mb-2 text-xs">Método de Pago</label>
-          <div class="bg-white/60 border border-white/80 rounded-xl p-4 space-y-3 shadow-sm">
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="radio" name="metodo_pago" value="Tarjeta" checked class="w-4 h-4 border-outline-variant text-primary focus:ring-primary">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Pago en línea (Tarjeta de crédito/débito)</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="radio" name="metodo_pago" value="Transferencia" class="w-4 h-4 border-outline-variant text-primary focus:ring-primary">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Transferencia Bancaria</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer">
-              <input type="radio" name="metodo_pago" value="WhatsApp" class="w-4 h-4 border-outline-variant text-primary focus:ring-primary">
-              <span class="font-body-sm text-body-sm text-on-surface-variant">Confirmar reserva por WhatsApp</span>
-            </label>
-          </div>
+          <label class="block text-xs font-bold uppercase text-primary mb-1" for="client-comments">Notas de llegada (Opcional)</label>
+          <textarea id="client-comments" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm h-20 resize-none" placeholder="Hora estimada de llegada o solicitudes..."></textarea>
         </div>
 
-        <div>
-          <label class="block font-label-md text-label-md text-primary mb-1 text-xs" for="client-comments" data-i18n="rentals_comments">Comentarios o peticiones especiales</label>
-          <textarea id="client-comments" class="w-full px-4 py-3 bg-white/70 border border-white/80 rounded-xl font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none shadow-sm resize-none h-24" placeholder="Indíquenos a qué hora planea llegar o si tiene consultas..."></textarea>
-        </div>
-
-        <button type="submit" id="modal-submit-btn" class="w-full bg-[#00e5ff] text-[#001a48] px-6 py-4 rounded-xl font-headline-md text-[16px] font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98]">Proceder al Pago Seguro</button>
+        <button type="submit" id="modal-submit-btn" class="w-full bg-[#00e5ff] text-[#001a48] px-6 py-3.5 rounded-xl font-bold text-sm hover:shadow-lg transition-all">
+          Bloquear Fechas y Continuar al Pago
+        </button>
       </form>
+
+      <!-- Paso 2: Bloqueo Atómico 15 Minutos + Confirmación de Pago -->
+      <div id="sb-hold-step" class="space-y-4" style="display:none;">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Fechas reservadas temporalmente (HOLD)</div>
+            <div class="text-xs text-amber-800 mt-0.5">Completa tu pago antes de que expire el bloqueo.</div>
+          </div>
+          <div id="sb-hold-timer" class="text-2xl font-black text-amber-900 tabular-nums">15:00</div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold uppercase text-slate-400">Pasarela Seleccionada</div>
+          <div id="sb-hold-provider-label" class="text-sm font-bold text-primary">Stripe (Tarjeta Internacional)</div>
+          <div id="sb-hold-ref" class="text-xs text-slate-500 font-mono"></div>
+          <div id="sb-hold-amount" class="text-xl font-black text-slate-900 pt-1">$0.00 USD</div>
+        </div>
+
+        <button type="button" id="sb-confirm-pay-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition-all">
+          Confirmar Pago Seguro
+        </button>
+        <button type="button" id="sb-cancel-hold-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-xs transition-all">
+          Cancelar y liberar fechas
+        </button>
+      </div>
     </div>
   </div>
 
@@ -834,503 +853,6 @@
   <script src="navbar.js"></script>
   <script src="translations.js"></script>
   <script src="script.js"></script>
-  <script>
-    // Datos Hardcoded de Fallback
-    const MOCK_PROPERTIES = {
-      1: {
-        id: 1,
-        title: "Villa Aqua",
-        description: "Exclusiva casa de primer nivel (Basement) que redefine el confort. Cuenta con acceso directo a una piscina privada rodeada de un jardín tropical, amplios espacios de descanso y un diseño termoacústico avanzado que garantiza frescura y tranquilidad absoluta.",
-        capacity: 6,
-        price_per_night: 200.0,
-        level: "1st Level (Basement)",
-        amenities: ["Piscina Privada", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Barbacoa", "TV por Cable", "Seguridad 24/7"],
-        cover_image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la villa",
-          "No se permiten fiestas o eventos ruidosos después de las 10:00 PM",
-          "Capacidad máxima de 6 huéspedes"
-        ]
-      },
-      2: {
-        id: 2,
-        title: "Villa Coral",
-        description: "Disfruta del lujo moderno en nuestra Villa Coral de primer nivel. Perfecta para familias o grupos que buscan relajación con piscina privada, acabados de alta gama y la tecnología constructiva AZZUL ICF que mantiene una climatización interior ideal.",
-        capacity: 6,
-        price_per_night: 200.0,
-        level: "1st Level (Basement)",
-        amenities: ["Piscina Privada", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Comedor Exterior", "Barbacoa", "TV Smart"],
-        cover_image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la villa",
-          "Se permiten mascotas pequeñas bajo aviso previo",
-          "Capacidad máxima de 6 huéspedes"
-        ]
-      },
-      3: {
-        id: 3,
-        title: "Terraza Brisa",
-        description: "Elegante residencia de segundo nivel que destaca por su espectacular terraza privada. Perfecta para contemplar el atardecer, disfrutar de la brisa marina y relajarse en un ambiente amplio y con total privacidad.",
-        capacity: 4,
-        price_per_night: 150.0,
-        level: "2nd Level",
-        amenities: ["Terraza Panorámica", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Hamaca", "Smart TV"],
-        cover_image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la casa",
-          "No se permiten mascotas",
-          "Capacidad máxima de 4 huéspedes"
-        ]
-      },
-      4: {
-        id: 4,
-        title: "Terraza Cielo",
-        description: "Villa de segundo nivel con una gran terraza abierta al cielo de San Blas. Combina interiores modernos con techos altos y aislamiento térmico acústico avanzado de AZZUL para asegurar un descanso ininterrumpido y fresco.",
-        capacity: 4,
-        price_per_night: 150.0,
-        level: "2nd Level",
-        amenities: ["Terraza de Lujo", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Completa", "Área de Estar Exterior", "Smart TV"],
-        cover_image: "https://images.unsplash.com/photo-1502672011247-a6fd0f6e5a7a?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1502672011247-a6fd0f6e5a7a?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la casa",
-          "No se permiten fiestas o eventos",
-          "Capacidad máxima de 4 huéspedes"
-        ]
-      }
-    };
-
-    // Mapeo de amenidades a iconos SVG
-    const AMENITIES_ICONS = {
-      "Piscina Privada": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.6 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
-      "Wi-Fi de Alta Velocidad": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M1.5 9.5a15 15 0 0 1 21 0"/></svg>`,
-      "Aire Acondicionado": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v6H2z"/><path d="M6 14v4"/><path d="M10 14v4"/><path d="M14 14v4"/><path d="M18 14v4"/><path d="M2 9c0 4 3 5 6 5h8c3 0 6-1 6-5"/></svg>`,
-      "Parqueo Privado": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>`,
-      "Cocina Equipada": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/><path d="M9 6v12"/><path d="M15 6v12"/><circle cx="12" cy="12" r="1"/></svg>`,
-      "Cocina Completa": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/><path d="M9 6v12"/><path d="M15 6v12"/><circle cx="12" cy="12" r="1"/></svg>`,
-      "Barbacoa": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M5 12h14c0 3.87-3.13 7-7 7s-7-3.13-7-7z"/><path d="M8 12V8"/><path d="M16 12V8"/><path d="M4 22h16"/></svg>`,
-      "TV por Cable": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17,2 12,7 7,2"/></svg>`,
-      "TV Smart": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17,2 12,7 7,2"/></svg>`,
-      "Smart TV": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17,2 12,7 7,2"/></svg>`,
-      "Seguridad 24/7": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-      "Comedor Exterior": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v4H3z"/><path d="M5 7v14"/><path d="M19 7v14"/><path d="M9 12h6"/></svg>`,
-      "Terraza Panorámica": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"/><path d="M12 8l-6 12h12l-6-12z"/></svg>`,
-      "Terraza de Lujo": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"/><path d="M12 8l-6 12h12l-6-12z"/></svg>`,
-      "Hamaca": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10s4 4 8 4 8-4 8-4"/><line x1="2" y1="12" x2="4" y2="10"/><line x1="20" y1="10" x2="22" y2="12"/></svg>`,
-      "Área de Estar Exterior": `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
-    };
-
-    let activeProperty = null;
-    let isServerOffline = false;
-    let selectedCheckIn = null;
-    let selectedCheckOut = null;
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const propId = parseInt(urlParams.get('id')) || 1;
-      
-      loadPropertyDetail(propId);
-      setupReservationForm();
-    });
-
-    async function loadPropertyDetail(id) {
-      try {
-        const response = await fetch(`http://localhost:3000/api/properties/${id}`);
-        if (!response.ok) throw new Error('Error loading property');
-        const data = await response.json();
-        activeProperty = data;
-        renderDetails(data);
-        loadCalendar(id);
-      } catch (error) {
-        console.warn("Flask API offline. Cargando detalle desde mock local.", error);
-        isServerOffline = true;
-        document.getElementById('offline-cal-msg').style.display = 'block';
-        activeProperty = MOCK_PROPERTIES[id] || MOCK_PROPERTIES[1];
-        renderDetails(activeProperty);
-        loadCalendarFallback();
-      }
-    }
-
-    function renderDetails(prop) {
-      document.getElementById('prop-title-element').innerText = prop.title;
-      document.getElementById('price-value-element').innerText = `$${prop.price_per_night}`;
-      document.getElementById('prop-desc-element').innerText = prop.description;
-      
-      // Badges
-      const levelText = prop.level.includes('Basement') ? 'Primer Nivel (con Piscina)' : 'Segundo Nivel (con Terraza)';
-      const levelTextKey = prop.level.includes('Basement') ? 'rentals_level_1' : 'rentals_level_2';
-      document.getElementById('level-badge-element').querySelector('span').innerText = levelText;
-      document.getElementById('level-badge-element').querySelector('span').setAttribute('data-i18n', levelTextKey);
-      
-      document.getElementById('capacity-badge-element').innerText = `Capacidad: ${prop.capacity} Huéspedes`;
-      
-      // Imagen Principal
-      const mainImg = document.getElementById('primary-gallery-img');
-      mainImg.src = prop.cover_image;
-      mainImg.alt = prop.title;
-      
-      // Galería Miniaturas
-      const thumbContainer = document.getElementById('thumbnails-container');
-      thumbContainer.innerHTML = '';
-      
-      prop.gallery_images.forEach((imgUrl, index) => {
-        const thumb = document.createElement('div');
-        thumb.className = `h-24 md:h-32 rounded-2xl overflow-hidden border-2 cursor-pointer shadow-sm ${index === 0 ? 'border-secondary-container' : 'border-white/60 hover:border-secondary'} thumbnail-item transition-all duration-300`;
-        thumb.innerHTML = `<img src="${imgUrl}" alt="Gallery ${index}" class="w-full h-full object-cover">`;
-        thumb.addEventListener('click', () => {
-          document.querySelectorAll('.thumbnail-item').forEach(t => {
-            t.classList.remove('border-secondary-container');
-            t.classList.add('border-white/60', 'hover:border-secondary');
-          });
-          thumb.classList.remove('border-white/60', 'hover:border-secondary');
-          thumb.classList.add('border-secondary-container');
-          mainImg.src = imgUrl;
-        });
-        thumbContainer.appendChild(thumb);
-      });
-      
-      // Amenidades
-      const amContainer = document.getElementById('amenities-container');
-      amContainer.innerHTML = '';
-      prop.amenities.forEach(am => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center gap-4 p-4 glass-card rounded-2xl hover:-translate-y-1 transition-transform duration-300';
-        const iconSvg = AMENITIES_ICONS[am] || `<svg class="amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
-        item.innerHTML = `
-          <div class="text-primary bg-primary-fixed/50 p-2 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">
-            ${iconSvg}
-          </div>
-          <span class="font-body-sm text-body-sm text-on-surface font-medium">${am}</span>
-        `;
-        amContainer.appendChild(item);
-      });
-      
-      // Reglas
-      const rulesContainer = document.getElementById('rules-container');
-      rulesContainer.innerHTML = '';
-      prop.rules.forEach(rule => {
-        const li = document.createElement('li');
-        li.className = 'flex items-center gap-4 bg-white/40 p-4 rounded-xl border border-white/50';
-        li.innerHTML = `
-          <div class="w-2.5 h-2.5 rounded-full bg-secondary-container shadow-sm flex-shrink-0"></div>
-          <span class="font-body-md text-body-md text-on-surface">${rule}</span>
-        `;
-        rulesContainer.appendChild(li);
-      });
-
-      // Traducir
-      if (window.translations && typeof setLanguage === 'function') {
-        setLanguage(localStorage.getItem('preferredLang') || 'es');
-      }
-    }
-
-    // Inicializar flatpickr haciendo petición a la API
-    async function loadCalendar(propId) {
-      let disabledDates = [];
-      try {
-        const response = await fetch(`http://localhost:3000/api/properties/${propId}/disabled-dates`);
-        if (response.ok) {
-          disabledDates = await response.json();
-        }
-      } catch (e) {
-        console.error("Error al obtener fechas deshabilitadas del servidor", e);
-      }
-      
-      initFlatpickr(disabledDates);
-    }
-
-    // Inicializar flatpickr con mock de fechas ocupadas (hoy + 3 días en adelante ocupado, etc.)
-    function loadCalendarFallback() {
-      const today = new Date();
-      const format = (date) => date.toISOString().split('T')[0];
-      
-      // Bloquear 3 días a partir del lunes de la próxima semana como demostración
-      const nextMon = new Date();
-      nextMon.setDate(today.getDate() + ((1 + 7 - today.getDay()) % 7 || 7));
-      
-      const d1 = format(nextMon);
-      nextMon.setDate(nextMon.getDate() + 1);
-      const d2 = format(nextMon);
-      nextMon.setDate(nextMon.getDate() + 1);
-      const d3 = format(nextMon);
-      
-      initFlatpickr([d1, d2, d3]);
-    }
-
-    function initFlatpickr(disabledDates) {
-      const lang = localStorage.getItem('preferredLang') || 'es';
-      
-      flatpickr("#date-range-picker", {
-        mode: "range",
-        minDate: "today",
-        dateFormat: "Y-m-d",
-        locale: lang === 'es' ? flatpickr.l10ns.es : 'default',
-        disable: disabledDates,
-        onChange: function(selectedDates, dateStr, instance) {
-          if (selectedDates.length === 2) {
-            selectedCheckIn = selectedDates[0];
-            selectedCheckOut = selectedDates[1];
-            calculatePrice(selectedCheckIn, selectedCheckOut);
-          } else {
-            selectedCheckIn = null;
-            selectedCheckOut = null;
-            document.getElementById('calc-breakdown').style.display = 'none';
-            document.getElementById('request-booking-btn').disabled = true;
-          }
-        }
-      });
-    }
-
-    let activeDiscount = 0; // Porcentaje de descuento activo
-
-    // Escuchar el input de código de descuento
-    document.getElementById('discount-code-input').addEventListener('input', (e) => {
-      const code = e.target.value.trim().toUpperCase();
-      const statusMsg = document.getElementById('discount-status-msg');
-      
-      if (code === '') {
-        activeDiscount = 0;
-        statusMsg.style.display = 'none';
-        if (selectedCheckIn && selectedCheckOut) {
-          calculatePrice(selectedCheckIn, selectedCheckOut);
-        }
-        return;
-      }
-      
-      if (code === 'AZZUL10') {
-        activeDiscount = 10;
-        statusMsg.style.display = 'block';
-        statusMsg.style.color = '#10b981'; // Verde
-        statusMsg.innerText = '¡Código AZZUL10 aplicado! 10% de descuento';
-      } else if (code === 'SANBLAS20') {
-        activeDiscount = 20;
-        statusMsg.style.display = 'block';
-        statusMsg.style.color = '#10b981'; // Verde
-        statusMsg.innerText = '¡Código SANBLAS20 aplicado! 20% de descuento';
-      } else {
-        activeDiscount = 0;
-        statusMsg.style.display = 'block';
-        statusMsg.style.color = '#ef4444'; // Rojo
-        statusMsg.innerText = 'Código no válido';
-      }
-      
-      if (selectedCheckIn && selectedCheckOut) {
-        calculatePrice(selectedCheckIn, selectedCheckOut);
-      }
-    });
-
-    function calculatePrice(checkIn, checkOut) {
-      const msDiff = checkOut.getTime() - checkIn.getTime();
-      const nights = Math.ceil(msDiff / (1000 * 3600 * 24));
-      
-      if (nights <= 0) return;
-      
-      const basePrice = activeProperty.price_per_night;
-      let total = basePrice * nights;
-      
-      if (activeDiscount > 0) {
-        total = total * (1 - activeDiscount / 100);
-      }
-      
-      const lang = localStorage.getItem('preferredLang') || 'es';
-      
-      document.getElementById('calc-nights-text').innerText = lang === 'es' 
-        ? `$${basePrice} x ${nights} noches` 
-        : `$${basePrice} x ${nights} nights`;
-        
-      document.getElementById('calc-subtotal-val').innerText = `$${(basePrice * nights).toFixed(2)}`;
-      document.getElementById('calc-total-val').innerText = `$${total.toFixed(2)}`;
-      
-      document.getElementById('calc-breakdown').style.display = 'block';
-      document.getElementById('request-booking-btn').disabled = false;
-    }
-
-    function setupReservationForm() {
-      const modal = document.getElementById('booking-modal');
-      const requestBtn = document.getElementById('request-booking-btn');
-      const closeBtn = document.getElementById('modal-close-btn');
-      
-      // Abrir Modal
-      requestBtn.addEventListener('click', () => {
-        if (!selectedCheckIn || !selectedCheckOut) return;
-        
-        const formatDate = (d) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-        const nights = Math.ceil((selectedCheckOut.getTime() - selectedCheckIn.getTime()) / (1000 * 3600 * 24));
-        let total = activeProperty.price_per_night * nights;
-        
-        if (activeDiscount > 0) {
-          total = total * (1 - activeDiscount / 100);
-        }
-        
-        document.getElementById('form-prop-id').value = activeProperty.id;
-        document.getElementById('form-check-in').value = selectedCheckIn.toISOString().split('T')[0];
-        document.getElementById('form-check-out').value = selectedCheckOut.toISOString().split('T')[0];
-        document.getElementById('form-discount-code').value = document.getElementById('discount-code-input').value.trim().toUpperCase();
-        
-        // Reset checkboxes and payment method in modal
-        document.getElementById('upsell-late-checkout').checked = false;
-        document.getElementById('upsell-daily-cleaning').checked = false;
-        document.querySelector('input[name="metodo_pago"][value="Tarjeta"]').checked = true;
-        document.getElementById('modal-submit-btn').innerText = 'Proceder al Pago Seguro';
-        
-        document.getElementById('modal-prop-title').innerText = activeProperty.title;
-        document.getElementById('modal-dates-text').innerText = `${formatDate(selectedCheckIn)} - ${formatDate(selectedCheckOut)} (${nights} noches)`;
-        document.getElementById('modal-total-text').innerText = `Total: $${total.toFixed(2)}`;
-        
-        modal.style.display = 'flex';
-      });
-      
-      // Cerrar Modal
-      closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-      });
-      
-      // Listeners para adicionales (upsells)
-      document.getElementById('upsell-late-checkout').addEventListener('change', updateModalPrice);
-      document.getElementById('upsell-daily-cleaning').addEventListener('change', updateModalPrice);
-      
-      // Listeners para cambiar botón de pago de forma dinámica
-      document.querySelectorAll('input[name="metodo_pago"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-          const btn = document.getElementById('modal-submit-btn');
-          if (e.target.value === 'Tarjeta') {
-            btn.innerText = 'Proceder al Pago Seguro';
-          } else if (e.target.value === 'Transferencia') {
-            btn.innerText = 'Reservar y ver cuentas bancarias';
-          } else {
-            btn.innerText = 'Reservar y abrir WhatsApp';
-          }
-        });
-      });
-      
-      function updateModalPrice() {
-        if (!selectedCheckIn || !selectedCheckOut) return;
-        
-        const nights = Math.ceil((selectedCheckOut.getTime() - selectedCheckIn.getTime()) / (1000 * 3600 * 24));
-        const basePrice = activeProperty.price_per_night;
-        let total = basePrice * nights;
-        
-        if (activeDiscount > 0) {
-          total = total * (1 - activeDiscount / 100);
-        }
-        
-        const isLate = document.getElementById('upsell-late-checkout').checked;
-        const isCleaning = document.getElementById('upsell-daily-cleaning').checked;
-        
-        let upsellTotal = 0;
-        if (isLate) upsellTotal += 20;
-        if (isCleaning) upsellTotal += 15 * nights;
-        
-        const grandTotal = total + upsellTotal;
-        document.getElementById('modal-total-text').innerText = `Total: $${grandTotal.toFixed(2)}`;
-      }
-      
-      // Enviar Formulario e integrar checkout unificado
-      document.getElementById('reservation-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const discountCode = document.getElementById('form-discount-code').value;
-        const metodoPago = document.querySelector('input[name="metodo_pago"]:checked').value;
-        const lateCheckout = document.getElementById('upsell-late-checkout').checked;
-        const dailyCleaning = document.getElementById('upsell-daily-cleaning').checked;
-        
-        const payload = {
-          property_id: parseInt(document.getElementById('form-prop-id').value),
-          client_name: document.getElementById('client-name').value,
-          client_email: document.getElementById('client-email').value,
-          client_phone: document.getElementById('client-phone').value,
-          check_in: document.getElementById('form-check-in').value,
-          check_out: document.getElementById('form-check-out').value,
-          discount_code: discountCode,
-          metodo_pago: metodoPago,
-          late_checkout: lateCheckout,
-          daily_cleaning: dailyCleaning,
-          comments: document.getElementById('client-comments').value
-        };
-        
-        const nights = Math.ceil((new Date(payload.check_out).getTime() - new Date(payload.check_in).getTime()) / (1000 * 3600 * 24));
-        let total = activeProperty.price_per_night * nights;
-        if (activeDiscount > 0) {
-          total = total * (1 - activeDiscount / 100);
-        }
-        if (lateCheckout) total += 20;
-        if (dailyCleaning) total += 15 * nights;
-        
-        // Cambiar estado del botón a cargando
-        const submitBtn = document.getElementById('modal-submit-btn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerText = 'Procesando reservación...';
-        
-        if (isServerOffline) {
-          // Simular tiempo de espera y redirección según el método de pago
-          let delay = 2000;
-          if (metodoPago === 'Transferencia') delay = 1000;
-          if (metodoPago === 'WhatsApp') delay = 500;
-          
-          setTimeout(() => {
-            const mockId = Math.floor(Math.random() * 100000);
-            if (metodoPago === 'Tarjeta') {
-              window.location.href = `success.html?id=${mockId}&total=${total}&nights=${nights}&client=${encodeURIComponent(payload.client_name)}&prop=${encodeURIComponent(activeProperty.title)}`;
-            } else if (metodoPago === 'Transferencia') {
-              window.location.href = `transferencia.html?id=${mockId}&total=${total}&nights=${nights}&client=${encodeURIComponent(payload.client_name)}&prop=${encodeURIComponent(activeProperty.title)}`;
-            } else { // WhatsApp
-              const waMsg = `Hola AZZUL, quisiera confirmar mi reserva:\n- Casa: ${activeProperty.title}\n- Fechas: ${payload.check_in} al ${payload.check_out} (${nights} noches)\n- Nombre: ${payload.client_name}\n- Pago: WhatsApp\n- Total: $${total.toFixed(2)} USD\nID Reserva: #MOCK-${mockId}`;
-              window.location.href = `https://wa.me/50375703500?text=${encodeURIComponent(waMsg)}`;
-            }
-          }, delay);
-          return;
-        }
-        
-        try {
-          const response = await fetch('http://localhost:3000/api/checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          
-          const result = await response.json();
-          if (response.ok && result.success) {
-            window.location.href = result.redirect_url;
-          } else {
-            alert(`Error de reservación: ${result.error}`);
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-          }
-        } catch (err) {
-          alert('Error al conectar con el servidor.');
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }
-      });
-    }
-  </script>
+  <script src="sanblas-booking.js"></script>
 </body>
 </html>

@@ -3,921 +3,867 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Administración | Rentas AZZUL</title>
-  
-  <!-- Tailwind CSS CDN para una UI administrativa moderna, limpia y rápida -->
+  <title>Panel de Administración | Gestión de Reservas y Calendarios AZZUL San Blas</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Flatpickr CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     body {
-      background-color: #f3f4f6; /* Gray 100 */
-      color: #1f2937; /* Gray 800 */
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .hidden { display: none !important; }
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1, .flex-grow { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-7xl { max-width: 80rem; }
+    .w-full { width: 100%; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; } .p-6 { padding: 1.5rem; } .p-8 { padding: 2rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; } .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .h-7 { height: 1.75rem; } .h-8 { height: 2rem; } .h-10 { height: 2.5rem; }
+    .w-3 { width: 0.75rem; } .h-3 { height: 0.75rem; }
+    .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid #e2e8f0; } .border-b { border-bottom: 1px solid #e2e8f0; } .border-slate-200 { border-color: #e2e8f0; } .border-slate-300 { border-color: #cbd5e1; } .border-sky-200 { border-color: #bae6fd; } .border-sky-300 { border-color: #7dd3fc; }
+    .bg-white { background-color: #ffffff; } .bg-slate-50 { background-color: #f8fafc; } .bg-slate-100 { background-color: #f1f5f9; } .bg-slate-800 { background-color: #1e293b; } .bg-slate-900 { background-color: #0f172a; }
+    .bg-sky-50 { background-color: #f0f9ff; } .bg-sky-600 { background-color: #0284c7; } .bg-emerald-600 { background-color: #059669; } .bg-rose-500 { background-color: #f43f5e; } .bg-indigo-700 { background-color: #4338ca; } .bg-teal-600 { background-color: #0d9488; } .bg-slate-600 { background-color: #475569; } .bg-amber-400 { background-color: #fbbf24; } .bg-amber-500 { background-color: #f59e0b; }
+    .text-white { color: #ffffff; } .text-slate-400 { color: #94a3b8; } .text-slate-500 { color: #64748b; } .text-slate-600 { color: #475569; } .text-slate-800 { color: #1e293b; } .text-slate-900 { color: #0f172a; } .text-sky-600 { color: #0284c7; } .text-sky-300 { color: #7dd3fc; } .text-emerald-600 { color: #059669; } .text-amber-600 { color: #d97706; } .text-red-600 { color: #dc2626; }
+    .text-xs { font-size: 0.75rem; } .text-sm { font-size: 0.875rem; } .text-xl { font-size: 1.25rem; } .text-2xl { font-size: 1.5rem; }
+    .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; } .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; } .text-center { text-align: center; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(15,23,42,0.08); } .shadow-md { box-shadow: 0 4px 12px rgba(15,23,42,0.12); } .shadow-lg { box-shadow: 0 10px 28px rgba(15,23,42,0.12); }
+    .overflow-x-auto { overflow-x: auto; } .sticky { position: sticky; } .top-0 { top: 0; } .left-0 { left: 0; } .z-10 { z-index: 10; } .z-30 { z-index: 30; }
+    .inline-flex { display: inline-flex; } .inline-block { display: inline-block; }
+    button { cursor: pointer; border: none; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    .gantt-grid {
+      display: grid;
+      min-width: 980px;
+    }
+    .gantt-cell {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #475569;
+    }
+    .tab-btn.is-active {
+      background-color: #0f172a;
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
 
-  <!-- ==========================================
-       PANTALLA DE LOGIN (ADMIN)
-       ========================================== -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-    <div class="max-w-md w-full bg-white rounded-xl shadow-md border border-gray-200 p-8">
+  <!-- ======================================================================
+       PANTALLA DE LOGIN ADMINISTRATIVO (AUTENTICACIÓN EXISTENTE)
+       ====================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-slate-100 px-4">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
       <div class="text-center mb-6">
-        <img src="assets/logo/logo.png" alt="AZZUL Logo" class="h-10 mx-auto mb-2 object-contain bg-slate-900 p-2 rounded">
-        <h2 class="text-2xl font-bold text-gray-900">Panel de Administración</h2>
-        <p class="text-sm text-gray-500 mt-1">Módulo de Rentas Vacacionales San Blas</p>
+        <img src="assets/logo/logo.png" alt="AZZUL Logo" class="h-10 mx-auto mb-3 object-contain bg-slate-900 px-3 py-2 rounded-lg">
+        <h1 class="text-2xl font-extrabold text-slate-900">Panel de Administración</h1>
+        <p class="text-sm text-slate-500 mt-1">Azzul San Blas · Reservas Directas &amp; Channel Sync (iCal)</p>
       </div>
-      
+
       <form id="login-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase text-gray-600 mb-1">Contraseña Administrador</label>
-          <input type="password" id="admin-password" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-3 outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600" placeholder="Ingrese contraseña..." required>
-          <p class="text-xs text-gray-400 mt-1">Sugerencia para desarrollo: <code class="font-bold">admin123</code></p>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Contraseña Administrador</label>
+          <input type="password" id="admin-password" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl p-3 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" placeholder="Ingrese contraseña..." required>
+          <p class="text-xs text-slate-400 mt-1.5">Desarrollo local: <code class="font-bold text-slate-600">admin123</code></p>
         </div>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold p-3 rounded-lg transition-colors">Iniciar Sesión</button>
+        <div id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-lg"></div>
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold p-3 rounded-xl transition-colors shadow-sm">
+          Iniciar Sesión
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- ==========================================
-       DASHBOARD PRINCIPAL (PROTEGIDO)
-       ========================================== -->
+  <!-- ======================================================================
+       DASHBOARD PRINCIPAL — GESTIÓN DE RESERVAS Y CALENDARIOS
+       ====================================================================== -->
   <div id="admin-dashboard" class="hidden min-h-screen flex flex-col">
-    
+
     <!-- Navbar Admin -->
-    <header class="bg-slate-900 text-white shadow-md">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-3">
         <div class="flex items-center gap-3">
           <img src="assets/logo/logo.png" alt="AZZUL Logo" class="h-8 object-contain">
-          <span class="text-xs font-semibold bg-blue-600 px-2 py-1 rounded text-white uppercase tracking-wider">ADMIN PANEL</span>
+          <span class="text-[11px] font-bold bg-sky-600 px-2.5 py-1 rounded-md uppercase tracking-wider">SAN BLAS · ADMIN</span>
+          <span class="hidden md:inline text-xs text-slate-400">Gestión de Reservas y Calendarios (iCal $0/mes)</span>
         </div>
-        <div class="flex items-center gap-4">
-          <span id="server-status-badge" class="text-xs px-2.5 py-1 rounded-full font-bold bg-green-500/10 text-green-500 border border-green-500/20">Flask Online</span>
-          <button id="logout-btn" class="text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-4 py-2 rounded-lg transition-colors">Cerrar Sesión</button>
+        <div class="flex items-center gap-3">
+          <a href="rentas.html" target="_blank" class="text-xs font-semibold text-sky-300 hover:text-white underline">Ver Sitio Público &rarr;</a>
+          <span id="server-status-badge" class="text-xs px-2.5 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">API Online</span>
+          <button id="global-sync-btn" class="text-xs bg-sky-600 hover:bg-sky-500 text-white font-bold px-3.5 py-2 rounded-lg transition-colors">
+            Sincronizar Todos (iCal)
+          </button>
+          <button id="logout-btn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-3.5 py-2 rounded-lg transition-colors">
+            Cerrar Sesión
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
-      
-      <!-- Grid de Configuración General -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <!-- COLUMNA IZQUIERDA: GESTIÓN DE PROPIEDADES (CRUD) -->
-        <section class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
-          <div class="flex justify-between items-center border-b border-gray-100 pb-4">
-            <h2 class="text-xl font-bold text-gray-900">Editar Propiedades (CRUD)</h2>
-            <select id="property-selector" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg p-2.5 focus:border-blue-500 focus:ring-blue-500">
-              <option value="1">Villa Aqua (1er Nivel)</option>
-              <option value="2">Villa Coral (1er Nivel)</option>
-              <option value="3">Terraza Brisa (2do Nivel)</option>
-              <option value="4">Terraza Cielo (2do Nivel)</option>
-            </select>
-          </div>
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-          <form id="property-edit-form" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Propiedad</label>
-                <input type="text" id="prop-edit-title" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5" required>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Precio por Noche ($)</label>
-                <input type="number" step="0.01" id="prop-edit-price" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5" required>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Descripción Detallada</label>
-              <textarea id="prop-edit-desc" rows="4" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5" required></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Capacidad Máxima (Personas)</label>
-                <input type="number" id="prop-edit-capacity" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5" required>
-              </div>
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nivel / Tipo</label>
-                <input type="text" id="prop-edit-level" class="w-full bg-gray-100 border border-gray-300 text-gray-500 rounded-lg p-2.5 cursor-not-allowed" readonly>
-              </div>
-            </div>
-
-            <!-- Amenidades -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">Amenidades</label>
-              <div id="amenities-checkboxes-container" class="grid grid-cols-2 md:grid-cols-3 gap-2 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <!-- Generados por script -->
-              </div>
-            </div>
-
-            <!-- Imágenes -->
-            <div class="space-y-3">
-              <h3 class="text-sm font-medium text-gray-700 border-b pb-1">Gestión de Imágenes (URLs de Stock)</h3>
-              <div>
-                <label class="block text-xs font-semibold text-gray-500 mb-1">Imagen de Portada (Principal)</label>
-                <input type="text" id="prop-edit-cover" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-gray-500 mb-1">Galería de Imágenes (Separadas por coma)</label>
-                <textarea id="prop-edit-gallery" rows="2" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5"></textarea>
-              </div>
-            </div>
-
-            <!-- Reglas de la casa -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Reglas de la Casa (Una regla por línea)</label>
-              <textarea id="prop-edit-rules" rows="3" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5"></textarea>
-            </div>
-
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold p-3 rounded-lg transition-colors">Guardar Cambios</button>
-          </form>
-        </section>
-
-        <!-- COLUMNA DERECHA: GESTIÓN DE CALENDARIO Y BLOQUEOS -->
-        <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
-          <div>
-            <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4">Calendario Maestro</h2>
-            <p class="text-xs text-gray-500 mt-1">Bloqueo manual de fechas por mantenimiento, uso familiar o remodelación.</p>
-          </div>
-
-          <!-- Bloquear Fechas -->
-          <div class="space-y-4">
-            <h3 class="text-sm font-semibold text-gray-700">Bloquear Fechas (Múltiple Selección)</h3>
-            <input type="text" id="admin-calendar-picker" class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg p-2.5 outline-none cursor-pointer" placeholder="Seleccione fechas..." readonly>
-            <button id="block-dates-btn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold p-2.5 rounded-lg transition-colors">Bloquear Fechas</button>
-          </div>
-
-          <!-- Fechas actualmente bloqueadas -->
-          <div class="space-y-3 pt-4 border-t border-gray-100">
-            <h3 class="text-sm font-semibold text-gray-700">Ver y Desbloquear Fechas</h3>
-            <div id="blocked-dates-list" class="max-h-40 overflow-y-auto space-y-1 bg-gray-50 p-3 rounded-lg border border-gray-200">
-              <!-- Cargado dinámicamente -->
-              <p class="text-xs text-gray-500 text-center">No hay fechas bloqueadas actualmente.</p>
-            </div>
-            <button id="unblock-dates-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold p-2.5 rounded-lg transition-colors" disabled>Desbloquear Fechas Seleccionadas</button>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- TABLA DE RESERVACIONES ENTRANTES -->
-      <section class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-4 mb-6">Lista de Solicitudes de Reservación</h2>
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-              <tr>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Cliente</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Propiedad</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Check-in / Check-out</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Total</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Método de Pago</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Estado Reserva</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Estado Pago</th>
-                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="reservations-table-body" class="bg-white divide-y divide-gray-200">
-              <!-- Renderizado dinámico -->
-            </tbody>
-          </table>
+      <!-- KPIs Rápidos -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-slate-400">Reservas Confirmadas</div>
+          <div class="text-2xl font-black text-slate-900 mt-1" id="kpi-confirmed">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-slate-400">En Checkout (HOLD 15m)</div>
+          <div class="text-2xl font-black text-amber-600 mt-1" id="kpi-holds">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-slate-400">Canales iCal Activos</div>
+          <div class="text-2xl font-black text-sky-600 mt-1" id="kpi-feeds">0</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-bold uppercase text-slate-400">Ingresos Directos Confirmados</div>
+          <div class="text-2xl font-black text-emerald-600 mt-1" id="kpi-revenue">$0.00</div>
         </div>
       </section>
 
-      <!-- TABLA DE OPERACIONES DE LIMPIEZA DEL DÍA -->
-      <section class="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-6">
-          <h2 class="text-xl font-bold text-gray-900">Operaciones de Limpieza del Día (Check-outs)</h2>
-          <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full" id="cleaning-date-badge">Hoy</span>
+      <!-- Navegación Interna de Secciones -->
+      <nav class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-slate-200 shadow-sm" role="tablist">
+        <button type="button" class="tab-btn is-active px-4 py-2 rounded-lg text-sm font-bold transition-colors" data-admin-tab="timeline">
+          1. Calendario Maestro (Timeline)
+        </button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors" data-admin-tab="bookings">
+          2. Gestión de Reservas y Bloqueos
+        </button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors" data-admin-tab="ical">
+          3. Conexiones iCal (Airbnb / Booking / Vrbo)
+        </button>
+        <button type="button" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 transition-colors" data-admin-tab="rates">
+          4. Tarifas y Reglas por Casa
+        </button>
+      </nav>
+
+      <!-- ==================================================================
+           VISTA 1: CALENDARIO MAESTRO MULTI-PROPIEDAD (GANTT / TIMELINE)
+           ================================================================== -->
+      <section id="panel-timeline" class="admin-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Calendario Maestro Multi-Propiedad</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Vista Timeline / Gantt de todas las casas de Azzul San Blas diferenciadas por origen de canal.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="gantt-prev-month" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold hover:bg-slate-100">&larr; Anterior</button>
+            <span id="gantt-month-label" class="text-sm font-extrabold text-slate-900 min-w-[150px] text-center capitalize"></span>
+            <button type="button" id="gantt-next-month" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold hover:bg-slate-100">Siguiente &rarr;</button>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-              <tr>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">ID Reserva</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Propiedad</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Salida de Cliente (Check-out)</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Cliente Anterior</th>
-                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Estado de Limpieza</th>
-                <th class="px-6 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="cleaning-table-body" class="bg-white divide-y divide-gray-200">
-              <!-- Renderizado dinámico -->
-              <tr>
-                <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">Cargando operaciones de limpieza...</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <!-- Leyenda de Orígenes -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-600"></span> Web AZZUL</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Airbnb</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-700"></span> Booking.com</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-600"></span> Vrbo</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-600"></span> Bloqueo Manual</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> HOLD (15 min)</span>
         </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl" id="gantt-container">
+          <!-- Renderizado dinámico -->
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 2: GESTIÓN DE RESERVAS + CREAR BLOQUEO MANUAL
+           ================================================================== -->
+      <section id="panel-bookings" class="admin-panel hidden space-y-6">
+        <!-- Barra de Filtros + Botón Bloqueo Manual -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-grow max-w-2xl">
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Casa / Propiedad</label>
+                <select id="filter-property" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm">
+                  <option value="all">Todas las Casas</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Estado</label>
+                <select id="filter-status" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm">
+                  <option value="all">Todos</option>
+                  <option value="CONFIRMED">Confirmadas</option>
+                  <option value="HOLD">En HOLD (15m)</option>
+                  <option value="CANCELLED">Canceladas</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Origen</label>
+                <select id="filter-source" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm">
+                  <option value="all">Todos los Canales</option>
+                  <option value="DIRECT_WEB">Web AZZUL</option>
+                  <option value="AIRBNB">Airbnb</option>
+                  <option value="BOOKING">Booking.com</option>
+                  <option value="VRBO">Vrbo</option>
+                  <option value="MANUAL_BLOCK">Bloqueo Manual</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" id="open-manual-block-btn" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm">
+              + Crear Bloqueo Manual
+            </button>
+          </div>
+
+          <!-- Formulario inline de Bloqueo Manual -->
+          <form id="manual-block-form" class="hidden mt-5 pt-5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Casa</label>
+              <select id="mb-property" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm" required></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Check-in</label>
+              <input type="date" id="mb-checkin" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Check-out</label>
+              <input type="date" id="mb-checkout" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Motivo / Cliente</label>
+              <input type="text" id="mb-reason" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-sm" placeholder="Ej. Mantenimiento / WhatsApp" required>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold p-2 rounded-lg text-sm">Bloquear</button>
+              <button type="button" id="close-manual-block-btn" class="px-3 bg-slate-200 hover:bg-slate-300 rounded-lg text-sm font-bold">&times;</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabla de Reservas -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">ID / Origen</th>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Casa</th>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Huésped / Motivo</th>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Fechas</th>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Total</th>
+                  <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Estado / Pago</th>
+                  <th class="px-4 py-3 text-right text-xs font-bold uppercase text-slate-500">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 3: CONFIGURADOR DE CONEXIONES ICAL POR PROPIEDAD
+           ================================================================== -->
+      <section id="panel-ical" class="admin-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900">Channel Sync Bidireccional (iCal .ics)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Conecta Airbnb, Booking.com y Vrbo sin comisiones mensuales ($0/mes).</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <select id="ical-property-selector" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold"></select>
+              <button type="button" id="sync-property-now-btn" class="bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-sm">
+                Sincronizar Ahora
+              </button>
+            </div>
+          </div>
+
+          <!-- URL de Exportación AZZUL -->
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">1. Enlace de Exportación AZZUL (.ics RFC 5545)</span>
+              <a id="ical-export-preview-link" href="#" target="_blank" class="text-xs font-bold text-sky-700 underline">Abrir .ics &rarr;</a>
+            </div>
+            <p class="text-xs text-sky-900/80">Pega esta URL en el panel de <strong>Exportar/Importar Calendario</strong> de Airbnb, Booking.com y Vrbo para bloquear automáticamente tus reservas directas y bloqueos manuales.</p>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <input type="text" id="ical-export-url-input" readonly class="flex-1 bg-white border border-sky-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-800">
+              <button type="button" id="copy-ical-url-btn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-lg whitespace-nowrap">
+                Copiar enlace
+              </button>
+            </div>
+          </div>
+
+          <!-- Formulario para Agregar Feed Entrante -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">2. Enlaces Entrantes (.ics de Airbnb / Booking / Vrbo)</h3>
+            <form id="add-ical-feed-form" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <select id="ical-platform" class="bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold">
+                <option value="AIRBNB">Airbnb</option>
+                <option value="BOOKING">Booking.com</option>
+                <option value="VRBO">Vrbo</option>
+                <option value="OTHER">Otro (.ics)</option>
+              </select>
+              <input type="url" id="ical-url-input" class="md:col-span-2 bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm" placeholder="https://www.airbnb.com/calendar/ical/..." required>
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-2.5 rounded-lg text-sm">
+                + Conectar Calendario
+              </button>
+            </form>
+          </div>
+
+          <!-- Lista de Feeds Conectados -->
+          <div id="ical-feeds-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           VISTA 4: CONFIGURACIÓN DE TARIFAS Y REGLAS POR CASA
+           ================================================================== -->
+      <section id="panel-rates" class="admin-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Configuración de Tarifas y Reglas</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Actualiza precio por noche, tarifa de limpieza, estadía mínima y disponibilidad en línea.</p>
+          </div>
+          <select id="rates-property-selector" class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold"></select>
+        </div>
+
+        <form id="rates-edit-form" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre de la Casa</label>
+              <input type="text" id="rate-name" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm" required>
+            </div>
+            <div class="flex items-center gap-3 pt-5">
+              <input type="checkbox" id="rate-active" class="w-5 h-5 text-sky-600 rounded">
+              <label for="rate-active" class="text-sm font-bold text-slate-800">Reservas en línea activas (Visible para checkout directo)</label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tarifa Base / Noche ($)</label>
+              <input type="number" step="0.01" id="rate-price" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-bold" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tarifa Limpieza ($)</label>
+              <input type="number" step="0.01" id="rate-cleaning" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-bold" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mínimo de Noches</label>
+              <input type="number" min="1" id="rate-min-nights" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-bold" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Capacidad Máx.</label>
+              <input type="number" min="1" id="rate-capacity" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-bold" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Descripción</label>
+            <textarea id="rate-desc" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Reglas de la Casa (una por línea)</label>
+            <textarea id="rate-rules" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <span id="rates-save-msg" class="text-xs font-bold text-emerald-600"></span>
+            <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-sm">
+              Guardar Tarifas y Reglas
+            </button>
+          </div>
+        </form>
       </section>
 
     </main>
   </div>
 
-  <!-- Flatpickr JS -->
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  
   <script>
-    // Configuración de Local Storage Fallback en caso de que Flask esté offline
-    const MOCK_PROPERTIES_DB = {
-      1: {
-        id: 1,
-        title: "Villa Aqua",
-        description: "Exclusiva casa de primer nivel (Basement) que redefine el confort. Cuenta con acceso directo a una piscina privada rodeada de un jardín tropical, amplios espacios de descanso y un diseño termoacústico avanzado que garantiza frescura y tranquilidad absoluta.",
-        capacity: 6,
-        price_per_night: 200.0,
-        level: "1st Level (Basement)",
-        amenities: ["Piscina Privada", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Barbacoa", "TV por Cable", "Seguridad 24/7"],
-        cover_image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la villa",
-          "No se permiten fiestas o eventos ruidosos después de las 10:00 PM",
-          "Capacidad máxima de 6 huéspedes"
-        ]
-      },
-      2: {
-        id: 2,
-        title: "Villa Coral",
-        description: "Disfruta del lujo moderno en nuestra Villa Coral de primer nivel. Perfecta para familias o grupos que buscan relajación con piscina privada, acabados de alta gama y la tecnología constructiva AZZUL ICF que mantiene una climatización interior ideal.",
-        capacity: 6,
-        price_per_night: 200.0,
-        level: "1st Level (Basement)",
-        amenities: ["Piscina Privada", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Comedor Exterior", "Barbacoa", "TV Smart"],
-        cover_image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la villa",
-          "Se permiten mascotas pequeñas bajo aviso previo",
-          "Capacidad máxima de 6 huéspedes"
-        ]
-      },
-      3: {
-        id: 3,
-        title: "Terraza Brisa",
-        description: "Elegante residencia de segundo nivel que destaca por su espectacular terraza privada. Perfecta para contemplar el atardecer, disfrutar de la brisa marina y relajarse en un ambiente amplio y con total privacidad.",
-        capacity: 4,
-        price_per_night: 150.0,
-        level: "2nd Level",
-        amenities: ["Terraza Panorámica", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Equipada", "Hamaca", "Smart TV"],
-        cover_image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la casa",
-          "No se permiten mascotas",
-          "Capacidad máxima de 4 huéspedes"
-        ]
-      },
-      4: {
-        id: 4,
-        title: "Terraza Cielo",
-        description: "Villa de segundo nivel con una gran terraza abierta al cielo de San Blas. Combina interiores modernos con techos altos y aislamiento térmico acústico avanzado de AZZUL para asegurar un descanso ininterrumpido y fresco.",
-        capacity: 4,
-        price_per_night: 150.0,
-        level: "2nd Level",
-        amenities: ["Terraza de Lujo", "Wi-Fi de Alta Velocidad", "Aire Acondicionado", "Parqueo Privado", "Cocina Completa", "Área de Estar Exterior", "Smart TV"],
-        cover_image: "https://images.unsplash.com/photo-1502672011247-a6fd0f6e5a7a?auto=format&fit=crop&w=800&q=80",
-        gallery_images: [
-          "https://images.unsplash.com/photo-1502672011247-a6fd0f6e5a7a?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80"
-        ],
-        rules: [
-          "Hora de entrada (Check-in): 3:00 PM",
-          "Hora de salida (Check-out): 11:00 AM",
-          "No se permite fumar dentro de la casa",
-          "No se permiten fiestas o eventos",
-          "Capacidad máxima de 4 huéspedes"
-        ]
-      }
+    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:3000' : '';
+    let authToken = localStorage.getItem('azzul_admin_token') || '';
+    let state = {
+      properties: [],
+      bookings: [],
+      feeds: [],
+      ganttYear: new Date().getFullYear(),
+      ganttMonth: new Date().getMonth()
     };
 
-    const ALL_AMENITIES = [
-      "Piscina Privada",
-      "Wi-Fi de Alta Velocidad",
-      "Aire Acondicionado",
-      "Parqueo Privado",
-      "Cocina Equipada",
-      "Cocina Completa",
-      "Barbacoa",
-      "TV por Cable",
-      "TV Smart",
-      "Smart TV",
-      "Seguridad 24/7",
-      "Comedor Exterior",
-      "Terraza Panorámica",
-      "Terraza de Lujo",
-      "Hamaca",
-      "Área de Estar Exterior"
-    ];
+    const SOURCE_META = {
+      DIRECT_WEB: { label: 'Web AZZUL', bg: 'bg-sky-600', badge: 'bg-sky-100 text-sky-800' },
+      AIRBNB: { label: 'Airbnb', bg: 'bg-rose-500', badge: 'bg-rose-100 text-rose-800' },
+      BOOKING: { label: 'Booking.com', bg: 'bg-indigo-700', badge: 'bg-indigo-100 text-indigo-800' },
+      VRBO: { label: 'Vrbo', bg: 'bg-teal-600', badge: 'bg-teal-100 text-teal-800' },
+      MANUAL_BLOCK: { label: 'Bloqueo Manual', bg: 'bg-slate-600', badge: 'bg-slate-200 text-slate-800' }
+    };
 
-    let isServerOffline = false;
-    let currentPropId = 1;
-    let loadedPropertyData = null;
-    let calendarInstance = null;
-    let selectedBlockedDates = [];
+    function authHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      };
+    }
 
-    // Cargar inicialización
-    document.addEventListener('DOMContentLoaded', () => {
-      // Verificar estado de sesión guardado
-      if (localStorage.getItem('adminToken') === 'secure-admin-token-azzul-2026') {
+    function timeAgoLabel(isoStr) {
+      if (!isoStr) return 'Nunca sincronizado';
+      const diffMs = Date.now() - new Date(isoStr).getTime();
+      const mins = Math.max(0, Math.floor(diffMs / 60000));
+      if (mins < 1) return 'Hace menos de 1 minuto';
+      if (mins < 60) return `Hace ${mins} min`;
+      const hrs = Math.floor(mins / 60);
+      return `Hace ${hrs} h`;
+    }
+
+    // ---- Auth ----
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      const password = document.getElementById('admin-password').value;
+      try {
+        const resp = await fetch(`${API_BASE}/api/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || 'Error de acceso');
+        authToken = data.token;
+        localStorage.setItem('azzul_admin_token', authToken);
         showDashboard();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
       }
-      
-      setupLogin();
-      setupLogout();
-      setupPropertySelector();
-      setupPropertyEditForm();
-      setupCalendarBlocking();
     });
 
-    // 1. Manejo de Inicio de Sesión
-    function setupLogin() {
-      document.getElementById('login-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const pwd = document.getElementById('admin-password').value;
-        
-        try {
-          const response = await fetch('http://localhost:3000/api/admin/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: pwd })
-          });
-          const result = await response.json();
-          
-          if (response.ok) {
-            localStorage.setItem('adminToken', result.token);
-            showDashboard();
-          } else {
-            alert(`Error: ${result.error}`);
-          }
-        } catch (err) {
-          console.warn("Flask API offline. Usando login de simulación local.");
-          if (pwd === 'admin123') {
-            localStorage.setItem('adminToken', 'secure-admin-token-azzul-2026');
-            showDashboard();
-          } else {
-            alert('Contraseña incorrecta.');
-          }
-        }
-      });
-    }
-
-    function setupLogout() {
-      document.getElementById('logout-btn').addEventListener('click', () => {
-        localStorage.removeItem('adminToken');
-        document.getElementById('admin-dashboard').classList.add('hidden');
-        document.getElementById('login-screen').classList.remove('hidden');
-      });
-    }
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      authToken = '';
+      localStorage.removeItem('azzul_admin_token');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    });
 
     function showDashboard() {
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('admin-dashboard').classList.remove('hidden');
-      checkServerStatus();
+      refreshOverview();
     }
 
-    async function checkServerStatus() {
-      const badge = document.getElementById('server-status-badge');
+    async function refreshOverview() {
       try {
-        const response = await fetch('http://localhost:3000/api/properties');
-        if (response.ok) {
-          isServerOffline = false;
-          badge.innerText = 'Flask Online';
-          badge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-700 border border-green-300';
-        } else {
-          throw new Error();
-        }
-      } catch (err) {
-        isServerOffline = true;
-        badge.innerText = 'Modo Local (Offline)';
-        badge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-amber-100 text-amber-700 border border-amber-300';
-        initializeMockStorage();
-      }
-      
-      loadPropertyToForm(currentPropId);
-      loadReservations();
-      loadCleaningOperations();
-    }
-
-    function initializeMockStorage() {
-      if (!localStorage.getItem('mock_properties')) {
-        localStorage.setItem('mock_properties', JSON.stringify(MOCK_PROPERTIES_DB));
-      }
-      if (!localStorage.getItem('mock_blocked_dates')) {
-        localStorage.setItem('mock_blocked_dates', JSON.stringify({}));
-      }
-      if (!localStorage.getItem('mock_reservations')) {
-        localStorage.setItem('mock_reservations', JSON.stringify([]));
-      }
-    }
-
-    // 2. Cargar Propiedad Seleccionada en Formulario CRUD
-    function setupPropertySelector() {
-      const select = document.getElementById('property-selector');
-      select.addEventListener('change', (e) => {
-        currentPropId = parseInt(e.target.value);
-        loadPropertyToForm(currentPropId);
-      });
-    }
-
-    async function loadPropertyToForm(id) {
-      if (isServerOffline) {
-        const db = JSON.parse(localStorage.getItem('mock_properties'));
-        loadedPropertyData = db[id];
-        fillForm(loadedPropertyData);
-        loadBlockedDatesUI(id);
-        return;
-      }
-
-      try {
-        const response = await fetch(`http://localhost:3000/api/properties/${id}`);
-        if (response.ok) {
-          loadedPropertyData = await response.json();
-          fillForm(loadedPropertyData);
-          loadBlockedDatesUI(id);
-        }
-      } catch (err) {
-        alert('Error al conectar con la base de datos Flask.');
-      }
-    }
-
-    function fillForm(prop) {
-      document.getElementById('prop-edit-title').value = prop.title;
-      document.getElementById('prop-edit-price').value = prop.price_per_night;
-      document.getElementById('prop-edit-desc').value = prop.description;
-      document.getElementById('prop-edit-capacity').value = prop.capacity;
-      document.getElementById('prop-edit-level').value = prop.level;
-      document.getElementById('prop-edit-cover').value = prop.cover_image;
-      document.getElementById('prop-edit-gallery').value = prop.gallery_images.join(',');
-      document.getElementById('prop-edit-rules').value = prop.rules.join('\n');
-
-      // Generar Checkboxes de Amenidades
-      const amContainer = document.getElementById('amenities-checkboxes-container');
-      amContainer.innerHTML = '';
-      
-      ALL_AMENITIES.forEach(am => {
-        const label = document.createElement('label');
-        label.className = 'flex items-center gap-2 text-xs font-semibold text-gray-700 cursor-pointer';
-        
-        const isChecked = prop.amenities.includes(am) ? 'checked' : '';
-        label.innerHTML = `
-          <input type="checkbox" name="amenities" value="${am}" ${isChecked} class="rounded text-blue-600 focus:ring-blue-500 h-4 w-4">
-          <span>${am}</span>
-        `;
-        amContainer.appendChild(label);
-      });
-    }
-
-    // 3. Modificar Propiedad (CRUD Submit)
-    function setupPropertyEditForm() {
-      document.getElementById('property-edit-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Obtener amenidades seleccionadas
-        const selectedAmenities = [];
-        document.querySelectorAll('input[name="amenities"]:checked').forEach(cb => {
-          selectedAmenities.push(cb.value);
-        });
-
-        const payload = {
-          title: document.getElementById('prop-edit-title').value,
-          price_per_night: parseFloat(document.getElementById('prop-edit-price').value),
-          description: document.getElementById('prop-edit-desc').value,
-          capacity: parseInt(document.getElementById('prop-edit-capacity').value),
-          amenities: selectedAmenities,
-          cover_image: document.getElementById('prop-edit-cover').value,
-          gallery_images: document.getElementById('prop-edit-gallery').value.split(',').map(s => s.trim()).filter(Boolean),
-          rules: document.getElementById('prop-edit-rules').value.split('\n').map(s => s.trim()).filter(Boolean)
-        };
-
-        if (isServerOffline) {
-          const db = JSON.parse(localStorage.getItem('mock_properties'));
-          // Mantener level intacto
-          db[currentPropId] = { ...db[currentPropId], ...payload };
-          localStorage.setItem('mock_properties', JSON.stringify(db));
-          alert('¡Propiedad guardada con éxito en almacenamiento local!');
-          loadPropertyToForm(currentPropId);
+        const resp = await fetch(`${API_BASE}/api/admin/overview`, { headers: authHeaders() });
+        if (resp.status === 401) {
+          document.getElementById('logout-btn').click();
           return;
         }
+        const data = await resp.json();
+        state.properties = data.properties || [];
+        state.bookings = data.bookings || [];
+        state.feeds = data.feeds || [];
+        populatePropertySelectors();
+        renderKPIs();
+        renderGantt();
+        renderBookingsTable();
+        renderIcalConfigurator();
+        renderRatesForm();
+      } catch (err) {
+        console.error('Error loading admin overview:', err);
+      }
+    }
 
-        try {
-          const response = await fetch(`http://localhost:3000/api/properties/${currentPropId}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          
-          if (response.ok) {
-            alert('¡Propiedad actualizada con éxito en la base de datos Flask!');
-            loadPropertyToForm(currentPropId);
+    function populatePropertySelectors() {
+      const ids = ['filter-property', 'mb-property', 'ical-property-selector', 'rates-property-selector'];
+      ids.forEach((elId) => {
+        const sel = document.getElementById(elId);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = elId === 'filter-property' ? '<option value="all">Todas las Casas</option>' : '';
+        state.properties.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = String(p.id);
+          opt.textContent = p.name;
+          sel.appendChild(opt);
+        });
+        if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+      });
+    }
+
+    function renderKPIs() {
+      const confirmed = state.bookings.filter((b) => b.booking_status === 'CONFIRMED');
+      const holds = state.bookings.filter((b) => b.booking_status === 'HOLD');
+      const directRev = confirmed
+        .filter((b) => b.source === 'DIRECT_WEB' && b.payment_status === 'PAID')
+        .reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
+      document.getElementById('kpi-confirmed').textContent = String(confirmed.length);
+      document.getElementById('kpi-holds').textContent = String(holds.length);
+      document.getElementById('kpi-feeds').textContent = String(state.feeds.length);
+      document.getElementById('kpi-revenue').textContent = `$${directRev.toFixed(2)}`;
+    }
+
+    // ---- 1. Gantt / Timeline Multi-Propiedad ----
+    function renderGantt() {
+      const container = document.getElementById('gantt-container');
+      const labelEl = document.getElementById('gantt-month-label');
+      const year = state.ganttYear;
+      const month = state.ganttMonth;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const monthName = new Date(year, month, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      labelEl.textContent = monthName;
+
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+      const colTemplate = `220px repeat(${daysInMonth}, minmax(26px, 1fr))`;
+
+      let html = `<div class="gantt-grid" style="grid-template-columns: ${colTemplate};">`;
+      // Header Row
+      html += `<div class="gantt-cell bg-slate-100 px-3 py-2 text-xs font-extrabold uppercase text-slate-600 sticky left-0 z-10">Propiedad</div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        html += `<div class="gantt-cell bg-slate-100 py-2 text-center text-[11px] font-bold text-slate-600">${d}</div>`;
+      }
+
+      // Property Rows
+      state.properties.forEach((prop) => {
+        const propBookings = state.bookings.filter(
+          (b) => b.property_id === prop.id && ['CONFIRMED', 'HOLD'].includes(b.booking_status)
+        );
+        html += `<div class="gantt-cell bg-white px-3 py-3 text-xs font-bold text-slate-900 sticky left-0 z-10 truncate" title="${prop.name}">${prop.name}</div>`;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayIso = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+          const match = propBookings.find((b) => dayIso >= b.check_in && dayIso < b.check_out);
+          if (match) {
+            const meta = SOURCE_META[match.source] || SOURCE_META.DIRECT_WEB;
+            const barColor = match.booking_status === 'HOLD' ? 'bg-amber-400 text-amber-950' : `${meta.bg} text-white`;
+            const isStart = dayIso === match.check_in;
+            html += `<div class="gantt-cell p-0.5 bg-white" title="${match.guest_name} (${meta.label}) · ${match.check_in} → ${match.check_out}">
+              <div class="h-7 ${barColor} ${isStart ? 'rounded-l-md' : ''} text-[10px] font-bold flex items-center justify-center truncate px-1">
+                ${isStart ? match.guest_name.slice(0, 6) : ''}
+              </div>
+            </div>`;
           } else {
-            const err = await response.json();
-            alert(`Error: ${err.error}`);
+            html += `<div class="gantt-cell bg-white hover:bg-slate-50"></div>`;
           }
-        } catch (err) {
-          alert('Error de conexión con el servidor Flask.');
         }
       });
+
+      html += `</div>`;
+      container.innerHTML = html;
     }
 
-    // 4. Gestión de Fechas Bloqueadas (Calendario Maestro)
-    function setupCalendarBlocking() {
-      calendarInstance = flatpickr("#admin-calendar-picker", {
-        mode: "multiple",
-        minDate: "today",
-        dateFormat: "Y-m-d",
-        onChange: function(selectedDates, dateStr, instance) {
-          selectedBlockedDates = selectedDates.map(d => d.toISOString().split('T')[0]);
-        }
+    document.getElementById('gantt-prev-month').addEventListener('click', () => {
+      state.ganttMonth--;
+      if (state.ganttMonth < 0) { state.ganttMonth = 11; state.ganttYear--; }
+      renderGantt();
+    });
+    document.getElementById('gantt-next-month').addEventListener('click', () => {
+      state.ganttMonth++;
+      if (state.ganttMonth > 11) { state.ganttMonth = 0; state.ganttYear++; }
+      renderGantt();
+    });
+
+    // ---- 2. Tabla de Reservas + Bloqueo Manual ----
+    function renderBookingsTable() {
+      const tbody = document.getElementById('bookings-table-body');
+      const fProp = document.getElementById('filter-property').value;
+      const fStatus = document.getElementById('filter-status').value;
+      const fSource = document.getElementById('filter-source').value;
+
+      const filtered = state.bookings.filter((b) => {
+        if (fProp !== 'all' && String(b.property_id) !== fProp) return false;
+        if (fStatus !== 'all' && b.booking_status !== fStatus) return false;
+        if (fSource !== 'all' && b.source !== fSource) return false;
+        return true;
       });
 
-      // Botón Bloquear
-      document.getElementById('block-dates-btn').addEventListener('click', async () => {
-        if (selectedBlockedDates.length === 0) {
-          alert('Seleccione al menos una fecha.');
-          return;
-        }
-
-        if (isServerOffline) {
-          const db = JSON.parse(localStorage.getItem('mock_blocked_dates'));
-          if (!db[currentPropId]) db[currentPropId] = [];
-          
-          selectedBlockedDates.forEach(d => {
-            if (!db[currentPropId].includes(d)) db[currentPropId].push(d);
-          });
-          
-          localStorage.setItem('mock_blocked_dates', JSON.stringify(db));
-          alert('Fechas bloqueadas en local.');
-          calendarInstance.clear();
-          loadBlockedDatesUI(currentPropId);
-          return;
-        }
-
-        try {
-          const response = await fetch(`http://localhost:3000/api/admin/properties/${currentPropId}/block-dates`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dates: selectedBlockedDates, reason: 'Mantenimiento' })
-          });
-          
-          if (response.ok) {
-            alert('Fechas bloqueadas en Flask.');
-            calendarInstance.clear();
-            loadBlockedDatesUI(currentPropId);
-          }
-        } catch (e) {
-          alert('Error de conexión.');
-        }
-      });
-
-      // Botón Desbloquear
-      document.getElementById('unblock-dates-btn').addEventListener('click', async () => {
-        const checkedBoxes = document.querySelectorAll('input[name="blocked-dates-chk"]:checked');
-        if (checkedBoxes.length === 0) return;
-        
-        const datesToUnblock = Array.from(checkedBoxes).map(cb => cb.value);
-
-        if (isServerOffline) {
-          const db = JSON.parse(localStorage.getItem('mock_blocked_dates'));
-          if (db[currentPropId]) {
-            db[currentPropId] = db[currentPropId].filter(d => !datesToUnblock.includes(d));
-            localStorage.setItem('mock_blocked_dates', JSON.stringify(db));
-          }
-          alert('Fechas desbloqueadas en local.');
-          loadBlockedDatesUI(currentPropId);
-          return;
-        }
-
-        try {
-          const response = await fetch(`http://localhost:3000/api/admin/properties/${currentPropId}/unblock-dates`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dates: datesToUnblock })
-          });
-          if (response.ok) {
-            alert('Fechas desbloqueadas en Flask.');
-            loadBlockedDatesUI(currentPropId);
-          }
-        } catch (e) {
-          alert('Error de conexión.');
-        }
-      });
-    }
-
-    async function loadBlockedDatesUI(propId) {
-      const container = document.getElementById('blocked-dates-list');
-      const unblockBtn = document.getElementById('unblock-dates-btn');
-      
-      let blockedDates = [];
-
-      if (isServerOffline) {
-        const db = JSON.parse(localStorage.getItem('mock_blocked_dates'));
-        blockedDates = db[propId] || [];
-      } else {
-        try {
-          // Obtener fechas deshabilitadas (las bloqueadas)
-          const response = await fetch(`http://localhost:3000/api/properties/${propId}/disabled-dates`);
-          if (response.ok) {
-            blockedDates = await response.json();
-          }
-        } catch (e) {
-          console.error(e);
-        }
-      }
-
-      if (blockedDates.length === 0) {
-        container.innerHTML = `<p class="text-xs text-gray-500 text-center py-2">No hay fechas bloqueadas actualmente.</p>`;
-        unblockBtn.disabled = true;
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">No hay reservas que coincidan con los filtros.</td></tr>`;
         return;
       }
 
-      container.innerHTML = '';
-      blockedDates.sort().forEach(date => {
-        const div = document.createElement('label');
-        div.className = 'flex items-center gap-2 text-xs text-gray-700 bg-white p-2 rounded border border-gray-200 cursor-pointer hover:bg-gray-50';
-        div.innerHTML = `
-          <input type="checkbox" name="blocked-dates-chk" value="${date}" class="rounded text-red-600 focus:ring-red-500 h-4 w-4">
-          <span class="font-mono">${date}</span>
-          <span class="text-gray-400 text-[10px] ml-auto">Bloqueado</span>
-        `;
-        div.querySelector('input').addEventListener('change', () => {
-          const anyChecked = document.querySelectorAll('input[name="blocked-dates-chk"]:checked').length > 0;
-          unblockBtn.disabled = !anyChecked;
+      tbody.innerHTML = filtered
+        .map((b) => {
+          const meta = SOURCE_META[b.source] || SOURCE_META.DIRECT_WEB;
+          const stBadge =
+            b.booking_status === 'CONFIRMED'
+              ? 'bg-emerald-100 text-emerald-800'
+              : b.booking_status === 'HOLD'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-red-100 text-red-700';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 whitespace-nowrap">
+                <div class="font-bold text-slate-900">#${b.id}</div>
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badge}">${meta.label}</span>
+              </td>
+              <td class="px-4 py-3 font-semibold text-slate-800">${b.property_name || `Casa #${b.property_id}`}</td>
+              <td class="px-4 py-3">
+                <div class="font-bold text-slate-900">${b.guest_name}</div>
+                <div class="text-xs text-slate-500">${b.guest_email || b.notes || '—'}</div>
+              </td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-semibold text-slate-700">
+                ${b.check_in} &rarr; ${b.check_out}
+                <div class="text-[11px] text-slate-400">${b.nights} noche(s)</div>
+              </td>
+              <td class="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">$${Number(b.total_amount || 0).toFixed(2)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${stBadge}">${b.booking_status}</span>
+                <div class="text-[11px] text-slate-500 mt-0.5">${b.payment_status} (${b.payment_provider})</div>
+              </td>
+              <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                ${b.booking_status !== 'CANCELLED' ? `<button type="button" data-cancel-booking="${b.id}" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-50 text-red-700 hover:bg-red-100">Cancelar</button>` : ''}
+                ${b.payment_status === 'PAID' ? `<button type="button" data-refund-booking="${b.id}" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 hover:bg-amber-100">Reembolsar</button>` : ''}
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      tbody.querySelectorAll('[data-cancel-booking]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-cancel-booking');
+          await fetch(`${API_BASE}/api/admin/bookings/${id}`, {
+            method: 'PATCH',
+            headers: authHeaders(),
+            body: JSON.stringify({ booking_status: 'CANCELLED' })
+          });
+          refreshOverview();
         });
-        container.appendChild(div);
       });
-      unblockBtn.disabled = true;
+
+      tbody.querySelectorAll('[data-refund-booking]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-refund-booking');
+          await fetch(`${API_BASE}/api/admin/bookings/${id}`, {
+            method: 'PATCH',
+            headers: authHeaders(),
+            body: JSON.stringify({ booking_status: 'CANCELLED', payment_status: 'REFUNDED' })
+          });
+          refreshOverview();
+        });
+      });
     }
 
-    // 5. Cargar y Confirmar Reservaciones
-    async function loadReservations() {
-      const tbody = document.getElementById('reservations-table-body');
-      tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">Cargando reservaciones...</td></tr>`;
+    ['filter-property', 'filter-status', 'filter-source'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', renderBookingsTable);
+    });
 
-      let reservations = [];
+    document.getElementById('open-manual-block-btn').addEventListener('click', () => {
+      document.getElementById('manual-block-form').classList.toggle('hidden');
+    });
+    document.getElementById('close-manual-block-btn').addEventListener('click', () => {
+      document.getElementById('manual-block-form').classList.add('hidden');
+    });
 
-      if (isServerOffline) {
-        reservations = JSON.parse(localStorage.getItem('mock_reservations')) || [];
-      } else {
-        try {
-          const response = await fetch('http://localhost:3000/api/admin/reservations');
-          if (response.ok) {
-            reservations = await response.json();
-          }
-        } catch (e) {
-          console.error(e);
-        }
+    document.getElementById('manual-block-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resp = await fetch(`${API_BASE}/api/admin/bookings/manual-block`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          property_id: Number(document.getElementById('mb-property').value),
+          check_in: document.getElementById('mb-checkin').value,
+          check_out: document.getElementById('mb-checkout').value,
+          guest_name: document.getElementById('mb-reason').value
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        alert(data.error || 'Error creando bloqueo manual');
+        return;
       }
+      e.target.reset();
+      e.target.classList.add('hidden');
+      refreshOverview();
+    });
 
-      if (reservations.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-4 text-center text-sm text-gray-500">No hay solicitudes de reservación registradas.</td></tr>`;
+    // ---- 3. Configurador iCal por Propiedad ----
+    function renderIcalConfigurator() {
+      const propId = Number(document.getElementById('ical-property-selector').value || (state.properties[0] && state.properties[0].id));
+      const prop = state.properties.find((p) => p.id === propId);
+      if (!prop) return;
+
+      document.getElementById('ical-export-url-input').value = prop.ical_export_url;
+      document.getElementById('ical-export-preview-link').href = prop.ical_export_url;
+
+      const feeds = state.feeds.filter((f) => f.property_id === propId);
+      const list = document.getElementById('ical-feeds-list');
+      if (!feeds.length) {
+        list.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-5 text-center">No hay calendarios externos conectados para ${prop.name}. Pega arriba tu URL .ics de Airbnb, Booking.com o Vrbo.</div>`;
         return;
       }
 
-      tbody.innerHTML = '';
-      reservations.forEach(res => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-gray-50 transition-colors';
-        
-        let statusBadge = '';
-        if (res.status === 'Pendiente') {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-amber-100 text-amber-800">Pendiente</span>`;
-        } else if (res.status === 'Confirmada') {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmada</span>`;
-        } else {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Rechazada</span>`;
-        }
-
-        let paymentBadge = '';
-        const estadoPago = res.estado_pago || 'Pendiente';
-        if (estadoPago === 'Pagado') {
-          paymentBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">✓ Pagado</span>`;
-        } else if (estadoPago === 'Verificando') {
-          paymentBadge = `
-            <div class="flex flex-col gap-1 items-start">
-              <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-amber-100 text-amber-800 animate-pulse">⌛ Verificando</span>
-              <button onclick="updatePaymentStatus(${res.id}, 'Pagado')" class="text-[10px] bg-blue-600 hover:bg-blue-700 text-white font-bold px-1.5 py-0.5 rounded transition-colors mt-1">
-                Confirmar Pago
-              </button>
+      list.innerHTML = feeds
+        .map((f) => {
+          const healthBadge =
+            f.sync_status === 'SUCCESS'
+              ? 'bg-emerald-100 text-emerald-800'
+              : f.sync_status === 'ERROR'
+              ? 'bg-red-100 text-red-700'
+              : 'bg-slate-200 text-slate-700';
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-slate-900 text-white">${f.platform}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${healthBadge}">${f.sync_status}</span>
+                  <span class="text-xs text-slate-500">${timeAgoLabel(f.last_synced_at)}</span>
+                </div>
+                <div class="text-xs font-mono text-slate-600 truncate mt-1">${f.ical_url}</div>
+                ${f.error_message ? `<div class="text-xs text-red-600 mt-1">Error: ${f.error_message}</div>` : ''}
+              </div>
+              <button type="button" data-del-feed="${f.id}" class="text-xs font-bold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-lg border border-red-200">Eliminar</button>
             </div>
           `;
-        } else {
-          paymentBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Pendiente</span>`;
-        }
+        })
+        .join('');
 
-        const actionsHtml = res.status === 'Pendiente' ? `
-          <button onclick="updateStatus(${res.id}, 'Confirmada')" class="text-xs bg-green-600 hover:bg-green-700 text-white font-semibold px-2 py-1 rounded transition-colors mr-1">Confirmar</button>
-          <button onclick="updateStatus(${res.id}, 'Rechazada')" class="text-xs bg-red-600 hover:bg-red-700 text-white font-semibold px-2 py-1 rounded transition-colors">Rechazar</button>
-        ` : `<span class="text-xs text-gray-400 font-medium">Procesada</span>`;
-
-        tr.innerHTML = `
-          <td class="px-6 py-4 whitespace-nowrap text-sm">
-            <div class="font-bold text-gray-900">${res.client_name}</div>
-            <div class="text-gray-500 text-xs">${res.client_email} | ${res.client_phone}</div>
-          </td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">${res.property_title || ('Propiedad #' + res.property_id)}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">${res.check_in} al ${res.check_out}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">$${res.total_price.toFixed(2)}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-semibold">${res.metodo_pago || 'Tarjeta'}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm">${statusBadge}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm">${paymentBadge}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">${actionsHtml}</td>
-        `;
-        tbody.appendChild(tr);
+      list.querySelectorAll('[data-del-feed]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await fetch(`${API_BASE}/api/admin/ical-feeds/${btn.getAttribute('data-del-feed')}`, {
+            method: 'DELETE',
+            headers: authHeaders()
+          });
+          refreshOverview();
+        });
       });
     }
 
-    async function updatePaymentStatus(resId, newPaymentStatus) {
-      if (isServerOffline) {
-        const reservations = JSON.parse(localStorage.getItem('mock_reservations')) || [];
-        const index = reservations.findIndex(r => r.id === resId);
-        if (index !== -1) {
-          reservations[index].estado_pago = newPaymentStatus;
-          localStorage.setItem('mock_reservations', JSON.stringify(reservations));
-          alert(`Estado de pago de reservación #${resId} actualizado a ${newPaymentStatus} en almacenamiento local.`);
-          loadReservations();
-        }
-        return;
-      }
-      
+    document.getElementById('ical-property-selector').addEventListener('change', renderIcalConfigurator);
+
+    document.getElementById('copy-ical-url-btn').addEventListener('click', async () => {
+      const val = document.getElementById('ical-export-url-input').value;
       try {
-        const response = await fetch(`http://localhost:3000/api/admin/reservations/${resId}/status`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ estado_pago: newPaymentStatus })
-        });
-        
-        if (response.ok) {
-          alert('Estado de pago actualizado con éxito.');
-          loadReservations();
-        }
-      } catch (e) {
-        alert('Error al conectar con el servidor.');
-      }
-    }
+        await navigator.clipboard.writeText(val);
+        const btn = document.getElementById('copy-ical-url-btn');
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar enlace'; }, 1800);
+      } catch (_) {}
+    });
 
-    async function updateStatus(resId, newStatus) {
-      if (isServerOffline) {
-        const reservations = JSON.parse(localStorage.getItem('mock_reservations'));
-        const index = reservations.findIndex(r => r.id === resId);
-        if (index !== -1) {
-          reservations[index].status = newStatus;
-          localStorage.setItem('mock_reservations', JSON.stringify(reservations));
-          
-          // Si se confirma, bloquear estas fechas automáticamente en mock
-          if (newStatus === 'Confirmada') {
-            const res = reservations[index];
-            const blocked = JSON.parse(localStorage.getItem('mock_blocked_dates')) || {};
-            if (!blocked[res.property_id]) blocked[res.property_id] = [];
-            
-            // Generar rango de fechas
-            const start = new Date(res.check_in);
-            const end = new Date(res.check_out);
-            let current = new Date(start);
-            while (current < end) {
-              const dStr = current.toISOString().split('T')[0];
-              if (!blocked[res.property_id].includes(dStr)) {
-                blocked[res.property_id].push(dStr);
-              }
-              current.setDate(current.getDate() + 1);
-            }
-            localStorage.setItem('mock_blocked_dates', JSON.stringify(blocked));
-          }
-          
-          alert(`Reservación #${resId} actualizada a ${newStatus} en almacenamiento local.`);
-          loadReservations();
-          loadBlockedDatesUI(currentPropId);
-          loadCleaningOperations();
-        }
-        return;
-      }
-
-      try {
-        const response = await fetch(`http://localhost:3000/api/admin/reservations/${resId}/status`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
-        });
-        
-        if (response.ok) {
-          alert(`Reservación actualizada a ${newStatus}.`);
-          loadReservations();
-          loadBlockedDatesUI(currentPropId);
-          loadCleaningOperations();
-        }
-      } catch (e) {
-        alert('Error al conectar con la base de datos Flask.');
-      }
-    }
-
-    // 6. Operaciones de Limpieza del Día (Check-outs)
-    async function loadCleaningOperations() {
-      const tbody = document.getElementById('cleaning-table-body');
-      tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">Cargando operaciones de limpieza...</td></tr>`;
-
-      let cleanings = [];
-      
-      if (isServerOffline) {
-        // En local offline, filtramos reservas confirmadas para simular check-outs
-        const reservations = JSON.parse(localStorage.getItem('mock_reservations')) || [];
-        const confirmed = reservations.filter(r => r.status === 'Confirmada');
-        
-        const storedCleaningStates = JSON.parse(localStorage.getItem('mock_cleaning_states')) || {};
-        
-        cleanings = confirmed.map(r => {
-          const status = storedCleaningStates[r.id] || 'Pendiente de Limpieza';
-          return {
-            id: r.id,
-            property_title: MOCK_PROPERTIES_DB[r.property_id] ? MOCK_PROPERTIES_DB[r.property_id].title : ('Propiedad #' + r.property_id),
-            client_name: r.client_name,
-            check_out: r.check_out,
-            status: status
-          };
-        });
-      } else {
-        try {
-          const response = await fetch('http://localhost:3000/api/admin/cleaning-operations');
-          if (response.ok) {
-            cleanings = await response.json();
-          }
-        } catch (e) {
-          console.error(e);
-        }
-      }
-
-      if (cleanings.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">No hay salidas programadas para el día de hoy.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = '';
-      cleanings.forEach(op => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-gray-50 transition-colors';
-        
-        let statusBadge = '';
-        if (op.status === 'Pendiente de Limpieza') {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-amber-100 text-amber-800">Pendiente</span>`;
-        } else if (op.status === 'En Proceso') {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Proceso</span>`;
-        } else {
-          statusBadge = `<span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completada</span>`;
-        }
-
-        let actionButtons = '';
-        if (op.status === 'Pendiente de Limpieza') {
-          actionButtons = `<button onclick="updateCleaningStatus(${op.id}, 'En Proceso')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-semibold px-2 py-1 rounded transition-colors mr-1">Iniciar Limpieza</button>`;
-        } else if (op.status === 'En Proceso') {
-          actionButtons = `<button onclick="updateCleaningStatus(${op.id}, 'Completada')" class="text-xs bg-green-600 hover:bg-green-700 text-white font-semibold px-2 py-1 rounded transition-colors mr-1">Completar</button>`;
-        } else {
-          actionButtons = `<span class="text-xs text-green-600 font-bold">✓ Lista para Huéspedes</span>`;
-        }
-
-        tr.innerHTML = `
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">#${op.id}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-bold">${op.property_title}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-gray-600">${op.check_out}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${op.client_name}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-sm">${statusBadge}</td>
-          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">${actionButtons}</td>
-        `;
-        tbody.appendChild(tr);
+    document.getElementById('add-ical-feed-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const propId = Number(document.getElementById('ical-property-selector').value);
+      const platform = document.getElementById('ical-platform').value;
+      const ical_url = document.getElementById('ical-url-input').value.trim();
+      const resp = await fetch(`${API_BASE}/api/admin/properties/${propId}/ical-feeds`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ platform, ical_url })
       });
+      if (resp.ok) {
+        document.getElementById('ical-url-input').value = '';
+        await fetch(`${API_BASE}/api/admin/properties/${propId}/sync-icals`, { method: 'POST', headers: authHeaders() });
+        refreshOverview();
+      }
+    });
+
+    document.getElementById('sync-property-now-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('sync-property-now-btn');
+      const propId = Number(document.getElementById('ical-property-selector').value);
+      btn.disabled = true;
+      btn.textContent = 'Sincronizando...';
+      await fetch(`${API_BASE}/api/admin/properties/${propId}/sync-icals`, { method: 'POST', headers: authHeaders() });
+      await refreshOverview();
+      btn.disabled = false;
+      btn.textContent = 'Sincronizar Ahora';
+    });
+
+    document.getElementById('global-sync-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('global-sync-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sincronizando...';
+      await fetch(`${API_BASE}/api/cron/sync-icals`, { method: 'POST', headers: authHeaders() });
+      await refreshOverview();
+      btn.disabled = false;
+      btn.textContent = 'Sincronizar Todos (iCal)';
+    });
+
+    // ---- 4. Tarifas y Reglas por Casa ----
+    function renderRatesForm() {
+      const propId = Number(document.getElementById('rates-property-selector').value || (state.properties[0] && state.properties[0].id));
+      const prop = state.properties.find((p) => p.id === propId);
+      if (!prop) return;
+      document.getElementById('rate-name').value = prop.name;
+      document.getElementById('rate-active').checked = Boolean(prop.is_active);
+      document.getElementById('rate-price').value = prop.base_price_per_night;
+      document.getElementById('rate-cleaning').value = prop.cleaning_fee;
+      document.getElementById('rate-min-nights').value = prop.min_nights;
+      document.getElementById('rate-capacity').value = prop.capacity;
+      document.getElementById('rate-desc').value = prop.description;
+      document.getElementById('rate-rules').value = (prop.rules || []).join('\n');
     }
 
-    async function updateCleaningStatus(resId, newStatus) {
-      const stored = JSON.parse(localStorage.getItem('mock_cleaning_states')) || {};
-      stored[resId] = newStatus;
-      localStorage.setItem('mock_cleaning_states', JSON.stringify(stored));
-      alert(`Estado de limpieza actualizado a: ${newStatus}`);
-      loadCleaningOperations();
-    }
+    document.getElementById('rates-property-selector').addEventListener('change', renderRatesForm);
+
+    document.getElementById('rates-edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const propId = Number(document.getElementById('rates-property-selector').value);
+      const msgEl = document.getElementById('rates-save-msg');
+      const resp = await fetch(`${API_BASE}/api/admin/properties/${propId}`, {
+        method: 'PUT',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          name: document.getElementById('rate-name').value.trim(),
+          is_active: document.getElementById('rate-active').checked,
+          base_price_per_night: Number(document.getElementById('rate-price').value),
+          cleaning_fee: Number(document.getElementById('rate-cleaning').value),
+          min_nights: Number(document.getElementById('rate-min-nights').value),
+          capacity: Number(document.getElementById('rate-capacity').value),
+          description: document.getElementById('rate-desc').value.trim(),
+          rules: document.getElementById('rate-rules').value.split('\n').filter(Boolean)
+        })
+      });
+      if (resp.ok) {
+        msgEl.textContent = '✓ Tarifas y reglas guardadas correctamente.';
+        setTimeout(() => { msgEl.textContent = ''; }, 3000);
+        refreshOverview();
+      }
+    });
+
+    // ---- Tab Switching ----
+    document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-admin-tab');
+        document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        const panel = document.getElementById(`panel-${target}`);
+        if (panel) panel.classList.remove('hidden');
+      });
+    });
+
+    if (authToken) showDashboard();
   </script>
 </body>
 </html>
