@@ -48,276 +48,122 @@
 
     <main>
         <!-- ==========================================================================
-           1. HERO PRINCIPAL (PRIMER PANTALLAZO): PANTALLA DIVIDIDA + FONDO AMBIENTAL SUTIL
+           HERO PRINCIPAL: EL NUEVO ESTÁNDAR DE CONSTRUCCIÓN + LOS 4 PILARES DE AZZUL
            ========================================================================== -->
-        <section class="split-portal-section split-portal-hero-ambient" id="portal-gateway">
-            <!-- Carrusel Ambiental Sutil (Crossfade Lento con Opacidad Tenue + Gradiente Oscuro Protector) -->
-            <div class="portal-ambient-stage" aria-hidden="true">
-                <div class="portal-ambient-slide slide-1" style="background-image: url('assets/1 (5).jpg');"></div>
-                <div class="portal-ambient-slide slide-2" style="background-image: url('assets/hogar/01_Cocinas/AZZ-COC-001.png');"></div>
-                <div class="portal-ambient-slide slide-3" style="background-image: url('assets/1 (1).jpg');"></div>
-                <div class="portal-ambient-slide slide-4" style="background-image: url('assets/hogar/04_Sala_Comedor_Integral/AZZ-INT-001.png');"></div>
-                <div class="portal-ambient-veil"></div>
-                <div class="split-portal-ambient"></div>
+        <section class="azzul-hero-pillars" id="ecosistema-4-pilares">
+            <!-- Resplandor Radial Azul AZZUL + Atmósfera Oscura Corporativa -->
+            <div class="hero-pillars-ambient" aria-hidden="true">
+                <div class="hero-pillars-radial"></div>
+                <div class="hero-pillars-grid-overlay"></div>
             </div>
 
-            <div class="container split-portal-container">
-                <div class="split-portal-header">
-                    <div class="split-portal-badge">
-                        <span class="split-pulse-dot"></span>
-                        <span data-i18n="split_portal_badge">ECOSISTEMA INDUSTRIAL Y ARQUITECTÓNICO AZZUL</span>
+            <div class="container hero-pillars-container">
+                <!-- Encabezado Hero Centrado y de Alto Impacto -->
+                <header class="hero-pillars-header">
+                    <div class="hero-pillars-brand-pill">
+                        <img src="assets/logo/logo.png" alt="AZZUL" class="hero-pillars-mini-logo">
+                        <span class="hero-pillars-sep" aria-hidden="true"></span>
+                        <span class="hero-pillars-eyebrow" data-i18n="hero_new_eyebrow">NEW GENERATION OF PRODUCTS · EL SALVADOR</span>
                     </div>
-                    <h1 class="split-portal-heading" data-i18n="split_portal_title">Seleccione el Área que Necesita Explorar</h1>
-                    <p class="split-portal-lead" data-i18n="split_portal_subtitle">
-                        Dos divisiones estrella de ingeniería estructural, química constructiva y arquitectura interior, respaldadas por nuestro ecosistema integral en El Salvador.
+
+                    <h1 class="hero-pillars-h1" data-i18n="hero_new_title">El Nuevo Estándar de Construcción en El Salvador.</h1>
+                    <p class="hero-pillars-subtitle" data-i18n="hero_new_subtitle">
+                        Una nueva generación de productos de construcción, ingeniería ICF, certificación técnica y hospitalidad Airbnb bajo un mismo ecosistema.
                     </p>
-                </div>
+                </header>
 
-                <!-- Grid Dual de Alto Impacto (En Primer Plano) -->
-                <div class="split-portal-grid" id="split-portal-grid">
-                    <!-- DIVISIÓN 01: AZZUL ICF (Construcción y Desarrollo Inmobiliario) -->
-                    <article class="split-division-card split-card-icf" id="split-card-icf">
-                        <div class="split-card-backdrop">
-                            <img src="assets/1 (2).jpg" alt="AZZUL ICF Tecnología Constructiva y San Blas" loading="eager">
-                            <div class="split-card-overlay"></div>
-                        </div>
-                        <div class="split-card-inner">
-                            <div class="split-card-top">
-                                <div class="split-logo-wrap">
-                                    <img src="assets/logo/logo.png" alt="AZZUL ICF Logo" class="split-division-logo">
-                                </div>
-                                <span class="split-division-tag" id="division-tag-01" data-i18n="split_icf_division_tag">DIVISIÓN 01 · TECNOLOGÍA CONSTRUCTIVA E INMOBILIARIA</span>
-                            </div>
-
-                            <div class="split-card-main">
-                                <h2 class="split-division-title" data-i18n="split_icf_title">AZZUL ICF</h2>
-                                <h3 class="split-division-subtitle" data-i18n="split_icf_subtitle">Construcción Monolítica &amp; Desarrollo Inmobiliario</h3>
-                                <p class="split-division-desc" data-i18n="split_icf_desc">
-                                    Sistemas de encofrado de concreto aislado (ICF) con EPS Neopor de alta densidad, desarrollo residencial insignia AZZUL San Blas, ingeniería sismorresistente y certificación técnica en obra.
-                                </p>
-
-                                <ul class="split-feature-list">
-                                    <li>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                        <span data-i18n="split_icf_feat_1">Ahorro de hasta 50% en tiempos de obra gris y 30% en consumo de A/C</span>
-                                    </li>
-                                    <li>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                        <span data-i18n="split_icf_feat_2">Estructuras monolíticas antisísmicas con aislamiento continuo R-22+</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="split-metrics-strip">
-                                <div class="split-metric-item">
-                                    <strong data-i18n="split_icf_stat_1_val">R-22+</strong>
-                                    <span data-i18n="split_icf_stat_1_lbl">Aislamiento Térmico</span>
-                                </div>
-                                <div class="split-metric-item">
-                                    <strong data-i18n="split_icf_stat_2_val">-50%</strong>
-                                    <span data-i18n="split_icf_stat_2_lbl">Tiempo en Obra</span>
-                                </div>
-                                <div class="split-metric-item">
-                                    <strong data-i18n="split_icf_stat_3_val">55 dB</strong>
-                                    <span data-i18n="split_icf_stat_3_lbl">Control Acústico</span>
-                                </div>
-                            </div>
-
-                            <div class="split-card-actions">
-                                <a href="icf.html" class="btn btn-accent split-btn-primary" id="btn-select-icf">
-                                    <span data-i18n="split_icf_cta_primary">Explorar AZZUL ICF</span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                                </a>
-                                <a href="proyectos.html" class="btn btn-secondary split-btn-secondary" id="btn-select-icf-projects" data-i18n="split_icf_cta_secondary">
-                                    Ver Proyectos &amp; San Blas
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- DIVISIÓN 02: AZZUL BUILDING PRODUCTS (Siliconas, Cementicios & Arquitectura Interior) -->
-                    <article class="split-division-card split-card-bp" id="split-card-bp">
-                        <div class="split-card-backdrop">
-                            <img src="assets/hogar/01_Cocinas/AZZ-COC-001.png" alt="AZZUL Building Products — Siliconas, Cementicios y Arquitectura Interior" loading="eager">
-                            <div class="split-card-overlay split-overlay-bp"></div>
-                        </div>
-                        <div class="split-card-inner">
-                            <div class="split-card-top">
-                                <div class="split-logo-wrap">
-                                    <img src="assets/logo/logo building products.png" alt="AZZUL Building Products Logo" class="split-division-logo">
-                                </div>
-                                <span class="split-division-tag split-tag-bp" id="division-tag-02" data-i18n="split_bp_division_tag">DIVISIÓN 02 · SILICONAS, CEMENTICIOS &amp; ARQUITECTURA INTERIOR</span>
-                            </div>
-
-                            <div class="split-card-main split-card-main-bp-clean">
-                                <div class="split-bp-heading-block">
-                                    <h2 class="split-division-title" data-i18n="split_bp_title">AZZUL BUILDING PRODUCTS</h2>
-                                    <p class="split-bp-concise-lead" data-i18n="split_bp_concise_lead">
-                                        Química elastomérica PRO, formulaciones cementicias europeas y mobiliario arquitectónico integral (18 mm · PUR · Blum).
-                                    </p>
-                                </div>
-
-                                <!-- Composición Visual de las 3 Líneas -->
-                                <div class="split-bp-product-preview split-bp-preview-trio">
-                                    <div class="split-bp-trio-left">
-                                        <span class="split-trio-mini-lbl" data-i18n="split_bp_trio_lbl_chem">QUÍMICA &amp; CEMENTICIOS (26 FÓRMULAS)</span>
-                                        <div class="split-bp-cartridge-strip split-bp-cartridge-strip-hero">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/glassfix.png" alt="GlassFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/versafix.png" alt="VersaFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/sanifix.png" alt="SaniFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/hygienfix.png" alt="HygienFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/framefix.png" alt="FrameFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/heavyfix.png" alt="HeavyFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/mfuegofix.png" alt="FuegoFIX PRO" loading="eager">
-                                            <img src="assets/BUILDING PRODUCTS/silicones/stonefix.png" alt="StoneFIX PRO" loading="eager">
-                                        </div>
-                                    </div>
-                                    <a href="productos.html#hogar" class="split-bp-trio-right" aria-label="Arquitectura Interior & Hogar">
-                                        <img src="assets/hogar/01_Cocinas/AZZ-COC-001.png" alt="Cocinas y Mobiliario Arquitectónico AZZUL" loading="eager">
-                                        <div class="split-bp-trio-caption">
-                                            <span data-i18n="split_bp_trio_lbl_home">NUEVA LÍNEA HOGAR</span>
-                                            <strong data-i18n="split_bp_trio_val_home">Cocinas · Baños · Closets</strong>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Menú de Acceso Directo a las 3 Áreas Principales -->
-                            <div class="split-bp-direct-menu" role="navigation" aria-label="Acceso directo a las 3 divisiones de Building Products">
-                                <a href="productos.html#siliconas" class="split-bp-direct-btn" id="btn-select-bp-siliconas">
-                                    <span class="split-bp-btn-dot" style="background: #1FABE2;"></span>
-                                    <span class="split-bp-btn-label" data-i18n="split_bp_btn_siliconas">Selladores de Silicona</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
-                                </a>
-                                <a href="productos.html#cementicios" class="split-bp-direct-btn" id="btn-select-bp-cementicios">
-                                    <span class="split-bp-btn-dot" style="background: #14B8A6;"></span>
-                                    <span class="split-bp-btn-label" data-i18n="split_bp_btn_cementicios">Productos Cementicios</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
-                                </a>
-                                <a href="productos.html#hogar" class="split-bp-direct-btn is-gold" id="btn-select-bp-hogar">
-                                    <span class="split-bp-btn-dot" style="background: #D4C29F;"></span>
-                                    <span class="split-bp-btn-label" data-i18n="split_bp_btn_hogar">Arquitectura Interior &amp; Hogar</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Indicador sutil hacia la sección inferior de los 4 Pilares -->
-                <div class="portal-ecosystem-cue-wrap">
-                    <a href="#ecosistema-4-pilares" class="portal-ecosystem-cue" id="btn-scroll-4-pilares">
-                        <span data-i18n="portal_4pillars_cue">Descubra nuestro Ecosistema Integral de 4 Pilares</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="6 9 12 15 18 9"/></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================================================
-           2. ECOSISTEMA INTEGRAL AZZUL · 4 PILARES (GRILLA EJECUTIVA DE 4 COLUMNAS)
-           ========================================================================== -->
-        <section class="portal-pillars-section" id="ecosistema-4-pilares">
-            <div class="container">
-                <div class="portal-pillars-header">
-                    <span class="portal-pillars-eyebrow" data-i18n="pillars_sec_tag">ECOSISTEMA INTEGRAL AZZUL · 4 PILARES</span>
-                    <h2 class="portal-pillars-title" data-i18n="pillars_sec_title">Soluciones Integradas de Alto Impacto</h2>
-                    <p class="portal-pillars-subtitle" data-i18n="pillars_sec_subtitle">
-                        Articulamos suministro especializado, ingeniería constructiva ICF, certificación oficial en obra y hospitalidad de rentas vacacionales en El Salvador.
-                    </p>
-                </div>
-
-                <div class="portal-pillars-grid" id="portal-pillars-grid">
+                <!-- Grilla Ejecutiva Above-the-Fold de los 4 Pilares -->
+                <div class="portal-pillars-grid hero-pillars-grid" id="portal-pillars-grid">
                     <!-- PILAR 1: PRODUCTOS — AZZUL Building Products -->
-                    <article class="portal-pillar-card" id="pillar-card-products">
+                    <article class="portal-pillar-card hero-pillar-card is-cyan-glow" id="pillar-card-products">
                         <div class="portal-pillar-logo-row">
                             <img src="assets/logo/logo building products.png" alt="AZZUL Building Products" class="portal-pillar-logo">
                         </div>
                         <span class="portal-pillar-badge is-blue" data-i18n="bento_p1_badge"><span></span> PILAR 1: PRODUCTOS</span>
-                        <h3 class="portal-pillar-name" data-i18n="bento_p1_title">AZZUL Building Products</h3>
+                        <h2 class="portal-pillar-name" data-i18n="bento_p1_title">AZZUL Building Products</h2>
                         <p class="portal-pillar-desc" data-i18n="bento_p1_desc">
-                            Soluciones integrales para proyectos residenciales y comerciales: 7 Selladores de Silicona PRO, 18 formulaciones cementicias en 5 familias cromáticas y nuestra nueva línea de Arquitectura Interior, Mobiliario &amp; Acabados.
+                            Soluciones innovadoras para proyectos residenciales y comerciales: 8 Selladores de Silicona PRO, 18 formulaciones cementicias en 5 familias cromáticas y nuestra división de Diseño Modular de Cocinas.
                         </p>
                         <ul class="portal-pillar-checks">
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1FABE2" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="bento_p1_bullet1"><strong>Química y Soluciones Cementicias:</strong> Selladores PRO (300/600 mL), masillas listas para usar, impermeabilizantes, morteros y adhesivos EN 12004.</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1AB2E8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="bento_p1_bullet1"><strong>Química y Cementicios:</strong> 8 Selladores PRO (300/600 mL), masillas listas, impermeabilizantes, morteros y adhesivos EN 12004.</span>
                             </li>
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1FABE2" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span data-i18n="bento_p1_bullet2"><strong>Arquitectura Interior &amp; Hogar:</strong> Cocinas integrales, vanities antihumedad, walk-in closets, puertas acústicas y herrajes Blum (18 mm · PUR).</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1AB2E8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="bento_p1_bullet2"><strong>Diseño Modular de Cocinas:</strong> 3 modelos escalables con isla (9 ft, 10 ft y 12 ft) optimizados para casas modulares.</span>
                             </li>
                         </ul>
                         <a href="productos.html" class="portal-pillar-btn is-blue" id="pillar-btn-products" data-i18n="bento_p1_btn">Explorar Building Products</a>
                     </article>
 
                     <!-- PILAR 2: CONSTRUCCIÓN — AZZUL Construcción (ICF) -->
-                    <article class="portal-pillar-card" id="pillar-card-construction">
+                    <article class="portal-pillar-card hero-pillar-card is-sky-glow" id="pillar-card-construction">
                         <div class="portal-pillar-logo-row">
                             <img src="assets/logo/logo.png" alt="AZZUL Construcción ICF" class="portal-pillar-logo">
                         </div>
                         <span class="portal-pillar-badge is-sky" data-i18n="bento_p2_badge"><span style="background-color: #38bdf8; box-shadow: 0 0 10px #38bdf8;"></span> PILAR 2: CONSTRUCCIÓN</span>
-                        <h3 class="portal-pillar-name" data-i18n="pillar_p2_title">AZZUL Construcción (ICF)</h3>
+                        <h2 class="portal-pillar-name" data-i18n="pillar_p2_title">AZZUL Construcción (ICF)</h2>
                         <p class="portal-pillar-desc" data-i18n="bento_p2_desc">
                             Desarrollo, diseño arquitectónico y ejecución directa de proyectos residenciales y comerciales con sistema ICF. Unificamos estructura, aislamiento y acabados en un flujo continuo de obra.
                         </p>
                         <ul class="portal-pillar-checks">
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="bento_p2_bullet1"><strong>Planificación e Ingeniería:</strong> Desarrollo de planos estructurales integrados y supervisión experta.</span>
                             </li>
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="bento_p2_bullet2"><strong>Desarrollo Llave en Mano:</strong> Obras terminadas con alta eficiencia térmica y seguridad antisísmica.</span>
                             </li>
                         </ul>
                         <a href="icf.html" class="portal-pillar-btn is-sky" id="pillar-btn-construction" data-i18n="bento_p2_btn">Ver Portafolio</a>
                     </article>
 
-                    <!-- PILAR 3: CERTIFICACIÓN — AZZUL Certification (Training Program) -->
-                    <article class="portal-pillar-card" id="pillar-card-certification">
+                    <!-- PILAR 3: CERTIFICACIÓN — AZZUL Certification -->
+                    <article class="portal-pillar-card hero-pillar-card is-green-glow" id="pillar-card-certification">
                         <div class="portal-pillar-logo-row">
                             <img src="assets/logo/logo training program.png" alt="AZZUL Certification" class="portal-pillar-logo">
                         </div>
                         <span class="portal-pillar-badge is-green" data-i18n="bento_p3_badge"><span style="background-color: var(--eco-green); box-shadow: 0 0 10px var(--eco-green);"></span> PILAR 3: CERTIFICACIÓN</span>
-                        <h3 class="portal-pillar-name" data-i18n="bento_p3_title">AZZUL Certification</h3>
+                        <h2 class="portal-pillar-name" data-i18n="bento_p3_title">AZZUL Certification</h2>
                         <p class="portal-pillar-desc" data-i18n="bento_p3_desc">
                             Única entidad calificada en El Salvador para certificar a los profesionales del sector (ingenieros, arquitectos, constructoras y mano de obra en sitio).
                         </p>
                         <ul class="portal-pillar-checks">
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="bento_p3_bullet1"><strong>Capacitación en Sitio:</strong> Instalación especializada y certificación oficial del personal en la misma obra.</span>
                             </li>
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="bento_p3_bullet2"><strong>Estándar Internacional:</strong> Garantizamos una ejecución rápida, segura y bajo normativas modernas.</span>
                             </li>
                         </ul>
                         <a href="sistema.html?tab=training" class="portal-pillar-btn is-green" id="pillar-btn-certification" data-i18n="bento_p3_btn">Ver Programas</a>
                     </article>
 
-                    <!-- PILAR 4: GESTIÓN & RENTAS — AZZUL Management (Rentas Vacacionales San Blas) -->
-                    <article class="portal-pillar-card" id="pillar-card-management">
+                    <!-- PILAR 4: AIRBNB & RENTALS — AZZUL Stays & Airbnb Management -->
+                    <article class="portal-pillar-card hero-pillar-card is-gold-glow" id="pillar-card-management">
                         <div class="portal-pillar-logo-row">
-                            <img src="assets/logo/logo.png" alt="AZZUL Management & Rentas" class="portal-pillar-logo">
+                            <img src="assets/logo/logo.png" alt="AZZUL Stays & Airbnb Management" class="portal-pillar-logo">
                         </div>
-                        <span class="portal-pillar-badge is-gold" data-i18n="pillar_p4_badge"><span style="background-color: #D4C29F; box-shadow: 0 0 10px #D4C29F;"></span> PILAR 4: GESTIÓN &amp; RENTAS</span>
-                        <h3 class="portal-pillar-name" data-i18n="bento_p4_title">AZZUL Management</h3>
+                        <span class="portal-pillar-badge is-gold" data-i18n="pillar_p4_badge"><span style="background-color: #D4C3A3; box-shadow: 0 0 10px #D4C3A3;"></span> PILAR 4: AIRBNB &amp; RENTAS</span>
+                        <h2 class="portal-pillar-name" data-i18n="bento_p4_title">AZZUL Stays &amp; Airbnb Management</h2>
                         <p class="portal-pillar-desc" data-i18n="pillar_p4_desc">
                             Operación hotelera, rentas vacacionales exclusivas en Azzul San Blas y preservación integral de residencias costeras construidas con tecnología ICF de alto confort térmico.
                         </p>
                         <ul class="portal-pillar-checks">
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D4C29F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4C3A3" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="pillar_p4_bullet1"><strong>Rentas Vacacionales San Blas:</strong> Villas privadas con piscina, terrazas panorámicas y reserva directa en línea.</span>
                             </li>
                             <li>
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D4C29F" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4C3A3" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                                 <span data-i18n="pillar_p4_bullet2"><strong>Cuidado Integral de Propiedades:</strong> Mantenimiento preventivo, hospitalidad premium y rentabilidad continua.</span>
                             </li>
                         </ul>
-                        <a href="rentas.html" class="portal-pillar-btn is-gold" id="pillar-btn-management" data-i18n="pillar_p4_btn">Explorar Rentas &amp; Gestión</a>
+                        <a href="rentas.html" class="portal-pillar-btn is-gold" id="pillar-btn-management" data-i18n="pillar_p4_btn">Explorar Airbnb &amp; Gestión</a>
                     </article>
                 </div>
             </div>
@@ -335,18 +181,18 @@
                         <img src="assets/logo/logo.png" alt="AZZUL Logo" style="height: 40px; width: auto; object-fit: contain;">
                     </a>
                     <p class="footer-description" data-i18n="footer_desc">
-                        Innovando el estándar de la construcción sostenible e inteligente mediante sistemas avanzados de encofrado termo-acústico ICF, química constructiva y arquitectura interior en El Salvador.
+                        Una nueva generación de productos de construcción, ingeniería ICF, Diseño Modular de Cocinas y hospitalidad Airbnb en El Salvador.
                     </p>
                 </div>
 
                 <div>
                     <h3 class="footer-title" data-i18n="footer_nav">Ecosistema AZZUL</h3>
                     <div class="footer-links">
-                        <a href="icf.html" class="footer-link" data-i18n="nav_icf">AZZUL ICF</a>
-                        <a href="productos.html" class="footer-link" data-i18n="nav_bp_catalog">Building Products</a>
-                        <a href="sistema.html?tab=training" class="footer-link" data-i18n="nav_certificacion">AZZUL Certification</a>
-                        <a href="rentas.html" class="footer-link" data-i18n="nav_rentas">Rentas &amp; Management</a>
-                        <a href="proyectos.html" class="footer-link" data-i18n="nav_proyectos">Proyectos</a>
+                        <a href="productos.html" class="footer-link" data-i18n="nav_bp_catalog">Productos</a>
+                        <a href="productos.html#hogar" class="footer-link" data-i18n="nav_bp_sub_hogar">Diseño Modular de Cocinas</a>
+                        <a href="icf.html" class="footer-link" data-i18n="nav_icf">Construcción ICF</a>
+                        <a href="sistema.html?tab=training" class="footer-link" data-i18n="nav_certificacion">Certificación</a>
+                        <a href="rentas.html" class="footer-link" data-i18n="footer_p4_stays">AZZUL Stays &amp; Airbnb Management</a>
                         <a href="contacto.html" class="footer-link" data-i18n="nav_contacto">Contacto</a>
                     </div>
                 </div>
