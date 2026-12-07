@@ -112,7 +112,7 @@ const translations = {
     bento_p1_bullet1: "<strong>Química y Soluciones Cementicias:</strong> Selladores PRO (300/600 mL), masillas listas para usar, impermeabilizantes, morteros y adhesivos EN 12004.",
     bento_p1_bullet2: "<strong>Arquitectura Interior & Hogar:</strong> Cocinas integrales, vanities antihumedad, walk-in closets, puertas acústicas y herrajes Blum (18 mm · PUR).",
     bento_p1_btn: "Explorar Building Products",
-    bento_p2_badge: "<span style=\"background-color: #38bdf8; box-shadow: 0 0 10px #38bdf8;\"></span> PILAR 2: CONSTRUCCIÓN",
+    bento_p2_badge: "<span style=\"background-color: #3B82F6; box-shadow: 0 0 10px #2563EB;\"></span> PILAR 2: CONSTRUCCIÓN",
     bento_p2_title: "AZZUL Construcción",
     bento_p2_desc: "Desarrollo, diseño arquitectónico y ejecución directa de proyectos residenciales y comerciales con sistema ICF. Unificamos estructura, aislamiento y acabados en un flujo continuo de obra.",
     bento_p2_bullet1: "<strong>Planificación e Ingeniería:</strong> Desarrollo de planos estructurales integrados y supervisión experta.",
@@ -576,7 +576,7 @@ const translations = {
 
     // V3/V4: Hero 4 Pilares + Navbar 4 Pilares + Footer Actualizado (ES)
     hero_new_eyebrow: "NEW GENERATION OF PRODUCTS · EL SALVADOR",
-    hero_new_title: "El Nuevo Estándar de Construcción en El Salvador.",
+    hero_new_title: "<span class=\"hero-h1-accent\">El Nuevo Estándar</span> de Construcción en El Salvador.",
     hero_new_subtitle: "Una nueva generación de productos de construcción, ingeniería ICF, certificación técnica y hospitalidad Airbnb bajo un mismo ecosistema.",
     nav_bp_catalog: "Productos",
     nav_icf: "Construcción ICF",
@@ -741,7 +741,7 @@ const translations = {
     bento_p1_bullet1: "<strong>Construction Chemistry & Mortars:</strong> PRO sealants (300/600 mL), ready-to-use putties, waterproofing, structural mortars, and EN 12004 tile adhesives.",
     bento_p1_bullet2: "<strong>Interior Architecture & Home:</strong> Integral kitchens, waterproof vanities, walk-in closets, acoustic doors, and Blum hardware (18 mm · PUR).",
     bento_p1_btn: "Explore Building Products",
-    bento_p2_badge: "<span style=\"background-color: #38bdf8; box-shadow: 0 0 10px #38bdf8;\"></span> PILLAR 2: CONSTRUCTION",
+    bento_p2_badge: "<span style=\"background-color: #3B82F6; box-shadow: 0 0 10px #2563EB;\"></span> PILLAR 2: CONSTRUCTION",
     bento_p2_title: "AZZUL Construction",
     bento_p2_desc: "Development, architectural design, and direct execution of residential and commercial projects with the ICF system. We unify structure, insulation, and finishes in a continuous construction flow.",
     bento_p2_bullet1: "<strong>Planning & Engineering:</strong> Development of integrated structural blueprints and expert supervision.",
@@ -1205,7 +1205,7 @@ const translations = {
 
     // V3/V4: Hero 4 Pillars + Navbar 4 Pillars + Updated Footer (EN)
     hero_new_eyebrow: "NEW GENERATION OF PRODUCTS · EL SALVADOR",
-    hero_new_title: "The New Standard of Construction in El Salvador.",
+    hero_new_title: "<span class=\"hero-h1-accent\">The New Standard</span> of Construction in El Salvador.",
     hero_new_subtitle: "A new generation of building products, ICF engineering, technical certification, and coastal Airbnb hospitality under one ecosystem.",
     nav_bp_catalog: "Building Products",
     nav_icf: "ICF Construction",
