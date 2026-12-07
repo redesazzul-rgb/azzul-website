@@ -177,11 +177,25 @@
             <div class="cc-chromatic-glow" aria-hidden="true"></div>
 
             <div class="container cc-stage-container">
-              <!-- Top Utility Row: Line Switcher + Optional Cementitious Family Chips -->
+              <!-- Top Utility Row: Eyebrow de Marca + Line Switcher -->
               <div class="cc-stage-topbar">
+                <div class="cc-division-eyebrow-wrap">
+                  <span class="cc-division-eyebrow">
+                    ${
+                      category === 'siliconas'
+                        ? lang === 'en'
+                          ? 'DIVISION 01 · SEALING TECHNOLOGY & INNOVATION'
+                          : 'DIVISIÓN 01 · TECNOLOGÍA DE SELLADO E INNOVACIÓN'
+                        : lang === 'en'
+                        ? 'DIVISION 02 · MINERAL INNOVATION CHEMISTRY'
+                        : 'DIVISIÓN 02 · QUÍMICA MINERAL DE INNOVACIÓN'
+                    }
+                  </span>
+                </div>
+
                 <div class="cc-line-switcher" role="navigation" aria-label="${lang === 'en' ? 'Switch product line' : 'Cambiar línea de productos'}">
                   <button type="button" class="cc-line-btn${category === 'siliconas' ? ' is-active' : ''}" data-cc-switch-line="siliconas">
-                    <span class="cc-line-dot" style="background:#0284c7;"></span>
+                    <span class="cc-line-dot" style="background:#1AB2E8;"></span>
                     <span>${lang === 'en' ? 'Silicones (8)' : 'Silicones (8)'}</span>
                   </button>
                   <button type="button" class="cc-line-btn${category === 'cementicios' ? ' is-active' : ''}" data-cc-switch-line="cementicios">
@@ -239,7 +253,7 @@
                     <div class="cc-progress-track">
                       <div class="cc-progress-fill" id="cc-progress-${category}"></div>
                     </div>
-                    <span>${lang === 'en' ? 'Scroll to rotate disc' : 'Desliza para rotar el disco'}</span>
+                    <span>${lang === 'en' ? 'ELASTOMERIC INNOVATION · INTERNATIONAL JOBSITE STANDARD' : 'INNOVACIÓN ELASTOMÉRICA · ESTÁNDAR INTERNACIONAL EN OBRA'}</span>
                   </div>
                 </div>
 
@@ -383,9 +397,9 @@
       }
       if (famPillEl) {
         famPillEl.textContent = famLabel;
-        famPillEl.style.borderColor = `${prod.accentColor}44`;
-        famPillEl.style.color = prod.accentColor;
-        famPillEl.style.background = `${prod.accentColor}14`;
+        famPillEl.style.borderColor = 'rgba(26, 178, 232, 0.35)';
+        famPillEl.style.color = '#1AB2E8';
+        famPillEl.style.background = 'rgba(26, 178, 232, 0.12)';
       }
       if (counterEl) {
         counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;

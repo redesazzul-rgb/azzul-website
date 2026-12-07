@@ -9547,3 +9547,871 @@ footer {
     object-fit: contain;
     filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.22));
 }
+
+
+/* ==========================================================================
+   PROMPT MAESTRO — UNIFICACIÓN TOTAL DEL TEMA OSCURO CORPORATIVO AZZUL
+   Fondos: #0B131B / #0F1923 · Tarjetas: #14202C / #182635
+   Acento Primario: #1AB2E8 / #00A8E8 · Secundario: #D4C3A3 · Texto: #FFFFFF / #B0BEC5
+   ========================================================================== */
+
+/* 1. PORTAFOLIO INTEGRAL EN HERO — 1 PRODUCTO PROTAGONISTA POR TARJETA (CERO SATURACIÓN) */
+.bp-hero {
+    background: linear-gradient(180deg, #0B131B 0%, #0F1923 100%) !important;
+}
+
+.bp-hero-shelf-card {
+    background: rgba(20, 32, 44, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+.bp-hero-div-clean {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 0 !important;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bp-hero-div-clean:hover,
+.bp-hero-div-clean.is-active {
+    background: #182635 !important;
+    border-color: rgba(26, 178, 232, 0.55) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(26, 178, 232, 0.22) !important;
+}
+
+.bp-hero-div-clean.is-editorial:hover,
+.bp-hero-div-clean.is-editorial.is-active {
+    border-color: rgba(212, 195, 163, 0.6) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(212, 195, 163, 0.22) !important;
+}
+
+.bp-hero-div-split {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 124px;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px !important;
+    width: 100%;
+}
+
+.bp-hero-div-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    text-align: left;
+}
+
+.bp-hero-div-copy p {
+    color: #B0BEC5 !important;
+    margin: 0 !important;
+    font-size: 0.82rem;
+    line-height: 1.48;
+}
+
+.bp-hero-div-tag {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: 4px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1AB2E8;
+    background: rgba(26, 178, 232, 0.12);
+    border: 1px solid rgba(26, 178, 232, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.bp-hero-div-tag.is-gold {
+    color: #D4C3A3;
+    background: rgba(212, 195, 163, 0.12);
+    border-color: rgba(212, 195, 163, 0.32);
+}
+
+.bp-div-single-stage {
+    width: 124px;
+    height: 102px;
+    border-radius: 14px;
+    background: radial-gradient(circle at 50% 50%, #1F3246 0%, #0E1822 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.bp-div-single-stage.is-photo {
+    padding: 0;
+}
+
+.bp-div-single-product {
+    max-width: 100%;
+    max-height: 86px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.52));
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bp-div-single-product.is-bucket {
+    max-height: 80px;
+}
+
+.bp-div-single-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 72%;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bp-hero-div-clean:hover .bp-div-single-product {
+    transform: translateY(-4px) scale(1.06);
+}
+
+.bp-hero-div-clean:hover .bp-div-single-photo {
+    transform: scale(1.06);
+}
+
+/* 2. DIVISIÓN 01 (SILICONAS) — UNIFICACIÓN COMPLETA A TEMA OSCURO CORPORATIVO */
+.cc-showcase-section {
+    background: #0B131B !important;
+    color: #FFFFFF !important;
+}
+
+.cc-sticky-stage {
+    background: linear-gradient(160deg, #0B131B 0%, #0F1923 58%, #13212E 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.cc-arch-texture {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        radial-gradient(rgba(26, 178, 232, 0.07) 0.75px, transparent 0.75px) !important;
+}
+
+.cc-chromatic-glow {
+    background:
+        radial-gradient(circle 660px at 78% 52%, color-mix(in srgb, var(--cc-accent, #1AB2E8) 22%, transparent), transparent 72%),
+        radial-gradient(circle 500px at 14% 20%, rgba(26, 178, 232, 0.1), transparent 68%) !important;
+}
+
+.cc-division-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1AB2E8;
+    background: rgba(26, 178, 232, 0.1);
+    border: 1px solid rgba(26, 178, 232, 0.28);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.cc-line-switcher {
+    background: rgba(20, 32, 44, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28) !important;
+}
+
+.cc-line-btn {
+    color: #B0BEC5 !important;
+}
+
+.cc-line-btn.is-active {
+    background: #1AB2E8 !important;
+    color: #0B131B !important;
+}
+
+.cc-counter {
+    color: #D4C3A3 !important;
+}
+
+.cc-split-title {
+    color: #FFFFFF !important;
+}
+
+.cc-app-subtitle {
+    color: #1AB2E8 !important;
+}
+
+.cc-short-desc {
+    color: #B0BEC5 !important;
+}
+
+.cc-prop-tag {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #E2E8F0 !important;
+    box-shadow: none !important;
+}
+
+.cc-prop-tag.is-accent {
+    background: rgba(26, 178, 232, 0.14) !important;
+    border-color: rgba(26, 178, 232, 0.38) !important;
+    color: #FFFFFF !important;
+}
+
+.cc-magnetic-cta {
+    background: linear-gradient(135deg, #1AB2E8 0%, #00A8E8 100%) !important;
+    color: #0B131B !important;
+    box-shadow: 0 14px 32px rgba(0, 168, 232, 0.34) !important;
+}
+
+.cc-magnetic-cta:hover {
+    background: linear-gradient(135deg, #38C6F8 0%, #1AB2E8 100%) !important;
+    box-shadow: 0 18px 40px rgba(26, 178, 232, 0.45) !important;
+}
+
+.cc-nav-btn {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #FFFFFF !important;
+}
+
+.cc-nav-btn:hover {
+    background: #1AB2E8 !important;
+    border-color: #1AB2E8 !important;
+    color: #0B131B !important;
+}
+
+.cc-scroll-cue {
+    color: #D4C3A3 !important;
+}
+
+.cc-progress-track {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cc-progress-fill {
+    background: #1AB2E8 !important;
+}
+
+.cc-disc-plate {
+    background: radial-gradient(circle at 35% 35%, #1E3144 0%, #14202C 58%, #0C151E 100%) !important;
+    border: 1.5px solid rgba(26, 178, 232, 0.24) !important;
+    box-shadow:
+        0 38px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 0 18px rgba(11, 19, 27, 0.38) !important;
+}
+
+.cc-disc-plate::before {
+    border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+}
+
+.cc-disc-inner-ring {
+    border-color: rgba(26, 178, 232, 0.32) !important;
+    background: radial-gradient(circle, rgba(26, 178, 232, 0.12), rgba(11, 19, 27, 0.85)) !important;
+}
+
+.cc-render-wrap img {
+    filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.55)) !important;
+}
+
+.cc-render-shadow {
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0) 72%) !important;
+}
+
+/* Índice Técnico Inferior en Oscuro */
+.cc-index-section {
+    background: #0F1923 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cc-index-eyebrow {
+    color: #1AB2E8 !important;
+}
+
+.cc-index-heading {
+    color: #FFFFFF !important;
+}
+
+.cc-index-count {
+    background: #14202C !important;
+    color: #D4C3A3 !important;
+    border: 1px solid rgba(212, 195, 163, 0.22);
+}
+
+.cc-index-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.cc-index-row:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.cc-index-row:hover,
+.cc-index-row.is-active-row {
+    background: #14202C !important;
+}
+
+.cc-row-num {
+    color: #D4C3A3 !important;
+}
+
+.cc-row-identity strong {
+    color: #FFFFFF !important;
+}
+
+.cc-row-identity span,
+.cc-row-fam {
+    color: #B0BEC5 !important;
+}
+
+.cc-row-norm {
+    color: #1AB2E8 !important;
+}
+
+.cc-row-spec-btn {
+    background: #182635 !important;
+    border: 1px solid rgba(26, 178, 232, 0.34) !important;
+    color: #FFFFFF !important;
+}
+
+.cc-row-spec-btn:hover {
+    background: #1AB2E8 !important;
+    border-color: #1AB2E8 !important;
+    color: #0B131B !important;
+}
+
+/* 3. DIVISIÓN 02 (CEMENTICIOS) — TEMA OSCURO CORPORATIVO UNIFICADO */
+.bp-pane-dark-surface {
+    background: linear-gradient(180deg, #0B131B 0%, #0F1923 100%);
+    color: #FFFFFF;
+    padding: 56px 0 80px;
+    scroll-margin-top: 150px;
+}
+
+.bp-pane-dark-surface .bp-pane-heading {
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-pane-lead {
+    color: #B0BEC5 !important;
+}
+
+.bp-pane-format-badge.is-dark-cyan {
+    background: #14202C !important;
+    border: 1px solid rgba(26, 178, 232, 0.34) !important;
+    color: #FFFFFF !important;
+}
+
+.bp-pane-format-badge.is-dark-cyan span {
+    color: #1AB2E8 !important;
+}
+
+.bp-pane-format-badge.is-dark-cyan strong {
+    color: #FFFFFF !important;
+}
+
+.bp-controls-dark {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25) !important;
+}
+
+.bp-controls-dark .bp-filter-pill {
+    background: #182635 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #E2E8F0 !important;
+}
+
+.bp-controls-dark .bp-filter-pill:hover {
+    border-color: rgba(26, 178, 232, 0.5) !important;
+    color: #FFFFFF !important;
+}
+
+.bp-controls-dark .bp-filter-pill.active {
+    background: #1AB2E8 !important;
+    border-color: #1AB2E8 !important;
+    color: #0B131B !important;
+    font-weight: 800;
+}
+
+.bp-controls-dark .bp-pkg-filter-lbl {
+    color: #B0BEC5 !important;
+}
+
+.bp-controls-dark .bp-pkg-chip {
+    background: #182635 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #B0BEC5 !important;
+}
+
+.bp-controls-dark .bp-pkg-chip.active {
+    background: rgba(26, 178, 232, 0.16) !important;
+    border-color: #1AB2E8 !important;
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-family-banner {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26) !important;
+}
+
+.bp-pane-dark-surface .bp-family-pkg-chip {
+    background: #182635 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #E2E8F0 !important;
+}
+
+.bp-pane-dark-surface .bp-family-title {
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-family-count {
+    color: #1AB2E8 !important;
+}
+
+.bp-pane-dark-surface .bp-family-subtitle {
+    color: #D4C3A3 !important;
+}
+
+.bp-pane-dark-surface .bp-family-desc {
+    color: #B0BEC5 !important;
+}
+
+.bp-pane-dark-surface .bp-product-card {
+    background: #14202C !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+.bp-pane-dark-surface .bp-product-card:hover {
+    background: #182635 !important;
+    border-color: rgba(26, 178, 232, 0.45) !important;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42) !important;
+}
+
+.bp-pane-dark-surface .bp-stage-circular {
+    background: radial-gradient(circle at 50% 48%, #1C2D3E 0%, #111C28 72%, #0B131B 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bp-pane-dark-surface .bp-circular-medallion {
+    background: radial-gradient(circle at 35% 30%, #24384D 0%, #152332 68%, #0E1822 100%) !important;
+    border: 2px solid rgba(26, 178, 232, 0.28) !important;
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.bp-pane-dark-surface .bp-circular-ring {
+    border-color: rgba(26, 178, 232, 0.34) !important;
+}
+
+.bp-pane-dark-surface .bp-stage-norm-tag {
+    background: rgba(11, 19, 27, 0.88) !important;
+    color: #D4C3A3 !important;
+    border: 1px solid rgba(212, 195, 163, 0.25) !important;
+}
+
+.bp-pane-dark-surface .bp-card-code-pill {
+    background: rgba(26, 178, 232, 0.14) !important;
+    border-color: rgba(26, 178, 232, 0.34) !important;
+    color: #1AB2E8 !important;
+}
+
+.bp-pane-dark-surface .bp-card-weight-badge {
+    background: #182635 !important;
+    color: #E2E8F0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bp-pane-dark-surface .bp-card-title {
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-card-tagline {
+    color: #1AB2E8 !important;
+}
+
+.bp-pane-dark-surface .bp-card-desc,
+.bp-pane-dark-surface .bp-card-uses-list li {
+    color: #B0BEC5 !important;
+}
+
+.bp-pane-dark-surface .bp-card-uses-label {
+    color: #D4C3A3 !important;
+}
+
+.bp-pane-dark-surface .bp-card-uses-list svg {
+    stroke: #1AB2E8 !important;
+}
+
+.bp-pane-dark-surface .bp-card-specs-strip {
+    background: #0F1923 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.bp-pane-dark-surface .bp-card-specs-strip small {
+    color: #94A3B8 !important;
+}
+
+.bp-pane-dark-surface .bp-card-specs-strip strong {
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-btn-spec {
+    background: rgba(26, 178, 232, 0.12) !important;
+    border: 1px solid rgba(26, 178, 232, 0.4) !important;
+    color: #FFFFFF !important;
+}
+
+.bp-pane-dark-surface .bp-btn-spec:hover {
+    background: #1AB2E8 !important;
+    border-color: #1AB2E8 !important;
+    color: #0B131B !important;
+}
+
+/* Modal Técnico Unificado a Oscuro */
+.bp-tech-modal-dialog {
+    background: #14202C !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.bp-modal-sec-title {
+    color: #D4C3A3 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.bp-modal-desc-text,
+.bp-modal-uses-grid li,
+.bp-modal-step-body p {
+    color: #B0BEC5 !important;
+}
+
+.bp-modal-step-card,
+.bp-modal-specs-card {
+    background: #0F1923 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.bp-modal-step-body h5,
+.bp-modal-specs-card h4,
+.bp-modal-spec-row strong {
+    color: #FFFFFF !important;
+}
+
+.bp-modal-spec-row {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.bp-modal-spec-row span {
+    color: #94A3B8 !important;
+}
+
+/* 4. DIVISIÓN 03: DISEÑO MODULAR DE COCINAS (3 OPCIONES PARA CASAS MODULARES) */
+.mk-section-wrapper {
+    background: linear-gradient(180deg, #0B131B 0%, #0F1923 100%);
+    color: #FFFFFF;
+    padding: 64px 0 88px;
+    scroll-margin-top: 150px;
+}
+
+.mk-header-block {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mk-header-copy {
+    max-width: 720px;
+}
+
+.mk-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mk-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #1AB2E8;
+}
+
+.mk-main-title {
+    margin: 0 0 14px;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+}
+
+.mk-main-subtitle {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #B0BEC5;
+}
+
+.mk-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* 2 + 1 Architectural Comparison Grid (Mantiene proporciones exactas sin recortar las islas) */
+.mk-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.mk-option-card {
+    background: #14202C;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.mk-option-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(26, 178, 232, 0.45);
+    box-shadow: 0 28px 58px rgba(0, 0, 0, 0.46);
+}
+
+.mk-option-card.is-featured {
+    border-color: rgba(26, 178, 232, 0.32);
+}
+
+.mk-option-card.is-panoramic {
+    grid-column: 1 / -1;
+}
+
+.mk-option-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #0B131B;
+    overflow: hidden;
+}
+
+.mk-option-media.is-panoramic-media {
+    aspect-ratio: 2.55 / 1;
+}
+
+.mk-option-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 75%;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-option-card:hover .mk-option-media img {
+    transform: scale(1.03);
+}
+
+.mk-option-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(11, 19, 27, 0.86);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mk-option-badge.is-cyan {
+    color: #1AB2E8;
+    border-color: rgba(26, 178, 232, 0.5);
+}
+
+.mk-option-badge.is-gold {
+    color: #D4C3A3;
+    border-color: rgba(212, 195, 163, 0.5);
+}
+
+.mk-option-body {
+    padding: 26px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+}
+
+.mk-option-body.is-panoramic-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.mk-option-title {
+    margin: 0 0 6px;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+}
+
+.mk-option-sub {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1AB2E8;
+}
+
+.mk-option-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: #B0BEC5;
+}
+
+.mk-spec-table {
+    background: #0F1923;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: auto;
+}
+
+.mk-spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mk-spec-row:last-child {
+    border-bottom: none;
+}
+
+.mk-spec-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #D4C3A3;
+}
+
+.mk-spec-val {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.mk-card-footer {
+    padding-top: 4px;
+}
+
+.mk-panoramic-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mk-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(26, 178, 232, 0.14);
+    border: 1px solid rgba(26, 178, 232, 0.42);
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.mk-card-cta:hover {
+    background: #1AB2E8;
+    border-color: #1AB2E8;
+    color: #0B131B;
+}
+
+/* Responsive Adjustments for Prompt Maestro */
+@media (max-width: 960px) {
+    .mk-options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mk-option-card.is-panoramic {
+        grid-column: auto;
+    }
+
+    .mk-option-media.is-panoramic-media {
+        aspect-ratio: 16 / 9;
+    }
+
+    .mk-option-body.is-panoramic-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .bp-hero-div-split {
+        grid-template-columns: minmax(0, 1fr) 96px;
+        gap: 12px;
+        padding: 14px !important;
+    }
+
+    .bp-div-single-stage {
+        width: 96px;
+        height: 86px;
+    }
+
+    .mk-option-body {
+        padding: 20px 18px 22px;
+    }
+
+    .mk-spec-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .mk-spec-val {
+        text-align: left;
+    }
+}

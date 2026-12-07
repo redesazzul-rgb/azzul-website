@@ -119,10 +119,10 @@
               </a>
 
               <a href="productos.html#hogar" class="azzul-bp-drop-item is-editorial" data-bp-tab-link="hogar" role="menuitem">
-                <span class="azzul-drop-dot" style="background: #D4C29F;"></span>
+                <span class="azzul-drop-dot" style="background: #D4C3A3;"></span>
                 <span class="azzul-drop-text">
-                  <strong data-i18n="nav_bp_sub_hogar">Arquitectura Interior &amp; Hogar</strong>
-                  <small data-i18n="nav_bp_sub_hogar_desc">Cocinas, Baños, Closets y Herrajes Blum</small>
+                  <strong data-i18n="nav_bp_sub_hogar">Diseño Modular de Cocinas</strong>
+                  <small data-i18n="nav_bp_sub_hogar_desc">3 Modelos con Isla para Casas Modulares</small>
                 </span>
               </a>
 
