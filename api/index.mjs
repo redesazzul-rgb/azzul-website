@@ -414,7 +414,7 @@ export default async function handler(req, res) {
         b.payment_status = 'PAID';
         b.hold_expires_at = null;
         store._save();
-        dispatchBookingNotifications({ booking: b, property: prop });
+        await dispatchBookingNotifications({ booking: b, property: prop });
         return sendJson(res, 200, { received: true, booking: b });
       }
       if (norm.eventType === 'PAYMENT_FAILED' || norm.eventType === 'PAYMENT_EXPIRED') {

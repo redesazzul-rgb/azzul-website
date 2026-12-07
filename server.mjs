@@ -584,7 +584,7 @@ const server = http.createServer(async (req, res) => {
           WHERE id = ?
         `).run(booking.id);
         const updated = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking.id);
-        const notifications = dispatchBookingNotifications({ booking: updated, property: prop });
+        const notifications = await dispatchBookingNotifications({ booking: updated, property: prop });
         return sendJson(res, 200, { received: true, booking: updated, notifications_sent: Boolean(notifications) });
       }
 

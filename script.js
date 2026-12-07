@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return defaultText;
             };
             
-            // Si es el formulario de la academia (sistema.html)
+            // Si es el formulario de la academia (sistema.html) — envío REAL a Formspree (azzulsv@gmail.com)
             if (form.id === 'academy-form') {
                 const btnSubmit = document.getElementById('btn-submit-academy');
                 const indicator = form.querySelector('.academy-submit-indicator');
@@ -151,7 +151,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Validación básica de campos
                 let isValid = true;
                 form.querySelectorAll('.form-control').forEach(input => {
-                    if (!input.value.trim() && input.id !== 'academy-phone') {
+                    const val = input.value.trim();
+                    if (!val && input.id !== 'academy-phone') {
+                        input.classList.add('is-invalid');
+                        isValid = false;
+                    } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
                         input.classList.add('is-invalid');
                         isValid = false;
                     } else {
@@ -164,25 +168,47 @@ document.addEventListener('DOMContentLoaded', () => {
                 btnSubmit.disabled = true;
                 if (indicator) indicator.classList.add('active');
                 if (toast) toast.classList.remove('active');
-                
-                setTimeout(() => {
+
+                const formData = new FormData(form);
+                const emailVal = form.querySelector('#academy-email')?.value?.trim();
+                if (emailVal) formData.set('_replyto', emailVal);
+
+                fetch(form.action || 'https://formspree.io/f/xnjybedl', {
+                    method: form.method || 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
                     if (indicator) indicator.classList.remove('active');
                     btnSubmit.disabled = false;
-                    
+
+                    if (response.ok) {
+                        if (toast) {
+                            toast.setAttribute('data-i18n', 'toast_academy_success');
+                            toast.innerHTML = getTranslation('toast_academy_success', '¡Registro Exitoso! Bienvenido a AZZUL Certification.');
+                            toast.classList.add('active');
+                        }
+                        form.reset();
+                    } else {
+                        throw new Error('Error en el envío de solicitud de certificación');
+                    }
+                })
+                .catch(() => {
+                    if (indicator) indicator.classList.remove('active');
+                    btnSubmit.disabled = false;
                     if (toast) {
-                        toast.setAttribute('data-i18n', 'toast_academy_success');
-                        toast.setAttribute('data-i18n', 'toast_academy_success');
-                        toast.innerHTML = getTranslation('toast_academy_success', '¡Registro Exitoso! Bienvenido a AZZUL Certification.');
+                        toast.setAttribute('data-i18n', 'toast_contact_error');
+                        toast.innerHTML = getTranslation('toast_contact_error', 'Hubo un error al enviar el mensaje. Por favor intente de nuevo.');
                         toast.classList.add('active');
                     }
-                    
-                    form.reset();
-                    
-                    // Ocultar toast después de 4s
+                })
+                .finally(() => {
                     setTimeout(() => {
                         if (toast) toast.classList.remove('active');
-                    }, 4000);
-                }, 1500);
+                    }, 5000);
+                });
                 
                 return;
             }
@@ -236,10 +262,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 if (toast) toast.classList.remove('active');
                 
-                // Enviar datos reales a Formspree usando fetch
+                // Enviar datos reales a Formspree usando fetch (destino configurado: azzulsv@gmail.com)
+                const contactFormData = new FormData(form);
+                if (emailInput && emailInput.value.trim()) {
+                    contactFormData.set('_replyto', emailInput.value.trim());
+                }
                 fetch(form.action || 'https://formspree.io/f/xnjybedl', {
                     method: form.method || 'POST',
-                    body: new FormData(form),
+                    body: contactFormData,
                     headers: {
                         'Accept': 'application/json'
                     }
@@ -306,6 +336,43 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    // 6b. Pre-selección inteligente de Área de Interés en contacto.html según ?interest=
+    const contactInterestEl = document.getElementById('contact-interest');
+    if (contactInterestEl) {
+        const interestParam = new URLSearchParams(window.location.search).get('interest');
+        if (interestParam) {
+            const interestMap = {
+                'building_products': 'building_products',
+                'silicones': 'building_products',
+                'cementicios': 'building_products',
+                'cocinas-modulares': 'cocinas_modulares',
+                'cocina-modulo-compacto': 'cocinas_modulares',
+                'cocina-modulo-estandar': 'cocinas_modulares',
+                'cocina-modulo-amplio': 'cocinas_modulares',
+                'blocks': 'blocks',
+                'icf': 'blocks',
+                'project': 'project',
+                'training': 'training',
+                'certification': 'training',
+                'management': 'airbnb_stays',
+                'airbnb': 'airbnb_stays',
+                'airbnb_stays': 'airbnb_stays'
+            };
+            const mapped = interestMap[interestParam.toLowerCase()];
+            if (mapped) contactInterestEl.value = mapped;
+
+            const kitchenNotes = {
+                'cocina-modulo-compacto': 'Interesado(a) en cotizar: Módulo Compacto (9 ft · 3.12 m²). ',
+                'cocina-modulo-estandar': 'Interesado(a) en cotizar: Módulo Estándar (10 ft · 4.18 m²). ',
+                'cocina-modulo-amplio': 'Interesado(a) en cotizar: Módulo Amplio (12 ft · 5.45 m²). '
+            };
+            const msgEl = document.getElementById('contact-message');
+            if (msgEl && !msgEl.value.trim() && kitchenNotes[interestParam.toLowerCase()]) {
+                msgEl.value = kitchenNotes[interestParam.toLowerCase()];
+            }
+        }
+    }
 
     // 7. Visor Técnico de Capas ICF (sistema.html)
     const layerButtons = document.querySelectorAll('.layer-btn');

@@ -265,33 +265,36 @@
             <h4 style="color: #ffffff;" data-i18n="sys_form_title">Solicitud de Ingreso</h4>
             <p data-i18n="sys_form_desc">Regístrese para recibir las fechas del próximo ciclo académico presencial y accesos al manual técnico digital inicial.</p>
             
-            <form id="academy-form" novalidate>
+            <form id="academy-form" method="POST" action="https://formspree.io/f/xnjybedl" novalidate>
+              <input type="hidden" name="_subject" value="[AZZUL Certification] Nueva Solicitud de Ingreso">
+              <input type="hidden" name="origen" value="AZZUL Certification (sistema.html)">
+
               <div class="form-group">
                 <label for="academy-name" class="form-label" data-i18n="sys_form_name">Nombre Completo</label>
-                <input type="text" class="form-control" id="academy-name" placeholder="Ej. Ing. Carlos Mendoza" data-i18n="sys_form_placeholder_name">
+                <input type="text" class="form-control" id="academy-name" name="nombre" placeholder="Ej. Ing. Carlos Mendoza" data-i18n="sys_form_placeholder_name" required>
                 <div class="invalid-feedback" data-i18n="sys_feedback_name">Ingrese un nombre válido.</div>
               </div>
 
               <div class="form-group">
                 <label for="academy-email" class="form-label" data-i18n="sys_form_email">Correo Electrónico</label>
-                <input type="email" class="form-control" id="academy-email" placeholder="carlos@empresa.com" data-i18n="sys_form_placeholder_email">
+                <input type="email" class="form-control" id="academy-email" name="email" placeholder="carlos@empresa.com" data-i18n="sys_form_placeholder_email" required>
                 <div class="invalid-feedback" data-i18n="sys_feedback_email">Ingrese un correo válido.</div>
               </div>
 
               <div class="form-group">
                 <label for="academy-phone" class="form-label" data-i18n="sys_form_phone">Teléfono Móvil</label>
-                <input type="tel" class="form-control" id="academy-phone" placeholder="55 1234 5678" data-i18n="sys_form_placeholder_phone">
+                <input type="tel" class="form-control" id="academy-phone" name="telefono" placeholder="+503 7570 3500" data-i18n="sys_form_placeholder_phone">
                 <div class="invalid-feedback" data-i18n="sys_feedback_phone">Ingrese un teléfono válido.</div>
               </div>
 
               <div class="form-group">
                 <label for="academy-profession" class="form-label" data-i18n="sys_form_profile">Perfil Profesional</label>
-                <select class="form-control" id="academy-profession">
+                <select class="form-control" id="academy-profession" name="perfil_profesional" required>
                   <option value="" selected disabled data-i18n="sys_form_opt_default">Seleccione su perfil</option>
-                  <option value="architect" data-i18n="sys_form_opt_arch">Arquitecto(a)</option>
-                  <option value="engineer" data-i18n="sys_form_opt_eng">Ingeniero(a) Civil</option>
-                  <option value="builder" data-i18n="sys_form_opt_build">Constructor / Maestro de Obra</option>
-                  <option value="student" data-i18n="sys_form_opt_student">Estudiante / Aficionado</option>
+                  <option value="Arquitecto(a)" data-i18n="sys_form_opt_arch">Arquitecto(a)</option>
+                  <option value="Ingeniero(a) Civil" data-i18n="sys_form_opt_eng">Ingeniero(a) Civil</option>
+                  <option value="Constructor / Maestro de Obra" data-i18n="sys_form_opt_build">Constructor / Maestro de Obra</option>
+                  <option value="Estudiante / Aficionado" data-i18n="sys_form_opt_student">Estudiante / Aficionado</option>
                 </select>
                 <div class="invalid-feedback" data-i18n="sys_feedback_profile">Seleccione un perfil profesional.</div>
               </div>

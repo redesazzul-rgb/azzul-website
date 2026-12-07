@@ -124,6 +124,8 @@
         </div>
 
         <form id="contact-form" method="POST" action="https://formspree.io/f/xnjybedl" novalidate>
+          <input type="hidden" name="_subject" value="[AZZUL Web] Nueva Solicitud de Cotización / Contacto">
+          <input type="hidden" name="origen" value="Formulario de Contacto (contacto.html)">
           
           <div class="form-group">
             <label for="contact-name" class="form-label" data-i18n="contact_label_name">Nombre Completo</label>
@@ -140,7 +142,7 @@
             
             <div class="form-group">
               <label for="contact-phone" class="form-label" data-i18n="contact_label_phone">Teléfono de Contacto</label>
-              <input type="tel" class="form-control" id="contact-phone" name="telefono" placeholder="55 8976 4321" data-i18n="contact_placeholder_phone">
+              <input type="tel" class="form-control" id="contact-phone" name="telefono" placeholder="+503 7570 3500" data-i18n="contact_placeholder_phone">
               <div class="invalid-feedback" data-i18n="contact_feedback_required">Este campo es obligatorio.</div>
             </div>
           </div>
@@ -149,9 +151,12 @@
             <label for="contact-interest" class="form-label" data-i18n="contact_label_interest">Área de Interés</label>
             <select class="form-control" id="contact-interest" name="area_interes">
               <option value="" selected disabled data-i18n="contact_opt_interest_default">Seleccione el motivo de su consulta</option>
-              <option value="blocks" data-i18n="contact_opt_blocks">Comprar Bloques ICF (AZZUL Building Products)</option>
+              <option value="building_products" data-i18n="contact_opt_bp">Selladores de Silicona PRO y Cementicios (AZZUL Building Products)</option>
+              <option value="cocinas_modulares" data-i18n="contact_opt_kitchens">Diseño Modular de Cocinas (AZZUL Building Products)</option>
+              <option value="blocks" data-i18n="contact_opt_blocks">Bloques y Sistema ICF (AZZUL Construcción)</option>
               <option value="project" data-i18n="contact_opt_project">Cotización de Proyecto de Obra (AZZUL Construcción)</option>
               <option value="training" data-i18n="contact_opt_training">Información sobre Certificaciones (AZZUL Certification)</option>
+              <option value="airbnb_stays" data-i18n="contact_opt_airbnb">AZZUL Stays &amp; Airbnb Management (San Blas)</option>
             </select>
             <div class="invalid-feedback" data-i18n="contact_feedback_interest">Seleccione un área de interés.</div>
           </div>
@@ -262,9 +267,8 @@
       const messageEl = document.getElementById('contact-message');
       const projectRef = urlParams.get('project_ref');
 
-      if (selectEl && interestParam) {
+      if (selectEl && interestParam && Array.from(selectEl.options).some(opt => opt.value === interestParam)) {
         selectEl.value = interestParam;
-        // Lanzar un evento de cambio para que la validación visual actúe
         selectEl.dispatchEvent(new Event('change'));
       }
 
